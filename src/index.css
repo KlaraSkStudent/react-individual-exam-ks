@@ -1,10 +1,10 @@
+@import url("https://fonts.googleapis.com/css2?family=Sansita:ital,wght@0,400;0,700;0,800;0,900;1,400;1,700;1,800;1,900&display=swap");
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
-
-@import url("https://fonts.googleapis.com/css2?family=Sansita:ital,wght@0,400;0,700;0,800;0,900;1,400;1,700;1,800;1,900&display=swap");
 
 :root {
   /* Colors */
@@ -18,4 +18,25 @@
   --grey-opacity-60: rgba(0, 0, 0, 0.4);
   --grey-opacity-90: rgba(0, 0, 0, 0.1);
   --gradient-purple-pink: linear-gradient(to top, #231f42, #f56b9a);
+}
+
+/* ===== Basic styling ===== */
+
+.app {
+  outline: 1pt solid salmon;
+  background-color: lightblue;
+  height: 100vh;
+  max-width: 500px;
+  margin: auto;
+  font-family: "Sansita", sans-serif;
+}
+
+/* ===== Flex ===== */
+
+.flex {
+  display: flex;
+}
+
+.flex--column {
+  flex-direction: column;
 }
