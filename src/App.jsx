@@ -11,6 +11,7 @@ import SingleEventsPage from "./pages/single-events-page/SingleEventsPage";
 import TicketsPage from "./pages/tickets-page/TicketsPage";
 import RootLayout from "./layout/RootLayout";
 
+// * I RootLayout specificeras vilka element som ska finnas på alla sidor, t ex navigationen. Via Outlet skickas alla barn till föräldern RootLayout in i ett mainelement.
 function App() {
   const router = createBrowserRouter([
     {
