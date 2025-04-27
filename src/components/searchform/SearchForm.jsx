@@ -1,5 +1,11 @@
 function SearchForm() {
-  return <form>SearchForm</form>;
+  return (
+    <form>
+      <label>
+        <input type="text" name="searchinput" />
+      </label>
+    </form>
+  );
 }
 
 export default SearchForm;

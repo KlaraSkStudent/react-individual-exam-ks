@@ -10,6 +10,11 @@ function Navigation() {
   const [value, setValue] = useState(0);
 
   const navigate = useNavigate();
+
+  const handleChange = (event, newValue) => {
+    setValue(newValue);
+  };
+
   return (
     <nav>
       <BottomNavigation
@@ -19,9 +24,7 @@ function Navigation() {
         sx={{
           "& .css-1kcvi62-MuiBottomNavigationAction-label": { fontFamily: "Sansita" },
         }}
-        onChange={(event, newValue) => {
-          setValue(newValue);
-        }}
+        onChange={handleChange}
       >
         <BottomNavigationAction
           label="Home"

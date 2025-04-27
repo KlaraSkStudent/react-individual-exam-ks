@@ -22,7 +22,7 @@ function App() {
         { path: "/", element: <HomePage /> },
         { path: "/events", element: <EventsPage /> },
         { path: "/orders", element: <OrderPage /> },
-        { path: "/singleevent", element: <SingleEventsPage /> },
+        { path: "/event/:id", element: <SingleEventsPage /> },
         { path: "/tickets", element: <TicketsPage /> },
       ],
     },
