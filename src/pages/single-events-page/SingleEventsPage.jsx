@@ -14,16 +14,22 @@ function SingleEventsPage() {
 
   useEffect(() => {
     const clickedEvent = events.find((element) => element.id === id);
-    console.log(clickedEvent);
+
     setActiveEvent(clickedEvent);
   }, [events]);
 
+  if (isLoading) return <div>Laddar...</div>;
+
+  if (isError) return <div>Error!</div>;
+
+  // * TicketCounter finns i två varianter. Propen isSingleEvent visar att användaren har klickat på ett event och ska visa sidan med ytterligare eventinfo. När isSingleEvent är true renderas totalpris högst upp i "griden". På ordersidan kommer komponenten EventInfo att renderas istället.
   return (
     <section className="page">
       <Header title={"Event"} />
       <p className="event__intro">You are about to score some tickets to</p>
       {activeEvent && <EventInfo event={activeEvent} />}
-      {activeEvent && <TicketCounter event={activeEvent} />}
+
+      {activeEvent && <TicketCounter isSingleEventPage={true} event={activeEvent} />}
     </section>
   );
 }

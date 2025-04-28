@@ -27,6 +27,7 @@
 .app {
   outline: 1pt solid salmon;
   background-color: lightgray;
+
   height: 100vh;
   max-width: 500px;
   margin: auto;
