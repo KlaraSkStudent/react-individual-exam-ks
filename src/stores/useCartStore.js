@@ -29,19 +29,19 @@ const useCartStore = create((set) => ({
     });
   },
 
-  decrease: (item) => {
+  decrease: (event) => {
     set((state) => {
-      const existingItem = state.cart.find((cartItem) => cartItem.id === item.id);
+      const existingItem = state.cart.find((cartItem) => cartItem.id === event.id);
       if (existingItem && existingItem.quantity > 1) {
         return {
           cart: state.cart.map((cartItem) =>
-            cartItem.id === item.id
+            cartItem.id === event.id
               ? { ...cartItem, quantity: cartItem.quantity - 1, itemPriceTotal: cartItem.itemPriceTotal - cartItem.price }
               : cartItem
           ),
         };
       }
-      return { cart: state.cart.filter((item) => item.id !== item.id) };
+      return { cart: state.cart.filter((item) => item.id !== event.id) };
     });
   },
 }));

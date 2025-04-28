@@ -16,7 +16,7 @@ export const StyledButton = styled.button`
   }
 `;
 
-export const TurqouiseButton = styled(StyledButton)`
+export const TurquoiseButton = styled(StyledButton)`
   background: var(--turquoise);
 `;
 

@@ -4,6 +4,8 @@ import { useState, useEffect } from "react";
 import { useFetch } from "../../hooks/useFetch";
 import EventInfo from "../../components/event-info/EventInfo";
 import TicketCounter from "../../components/ticket-counter/TicketCounter";
+import { TurquoiseButton } from "../../components/Button/Button.styles";
+import { useNavigate } from "react-router-dom";
 
 function SingleEventsPage() {
   const { id } = useParams();
@@ -11,6 +13,7 @@ function SingleEventsPage() {
   const url = "https://santosnr6.github.io/Data/events.json";
   // * Hämtar data från API:et och döper om det till events.
   const { data: events, isLoading, isError } = useFetch(url);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const clickedEvent = events.find((element) => element.id === id);
@@ -30,6 +33,9 @@ function SingleEventsPage() {
       {activeEvent && <EventInfo event={activeEvent} />}
 
       {activeEvent && <TicketCounter isSingleEventPage={true} event={activeEvent} />}
+      <TurquoiseButton as={"a"} onClick={() => navigate("/orders")}>
+        Till varukorgen styled btn
+      </TurquoiseButton>
     </section>
   );
 }
