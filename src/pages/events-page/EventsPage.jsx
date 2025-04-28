@@ -5,6 +5,7 @@ import Button from "@mui/material/Button";
 
 import { useNavigate } from "react-router-dom";
 import SearchForm from "../../components/searchform/SearchForm";
+import { TurqouiseButton } from "../../components/Button/Button.styles";
 
 function EventsPage() {
   const navigate = useNavigate();
@@ -24,6 +25,7 @@ function EventsPage() {
       <Button variant="contained" sx={{ backgroundColor: "#37AEAB", fontFamily: "Fira Sans" }} onClick={() => navigate("/orders")}>
         Till varukorgen
       </Button>
+      <TurqouiseButton onClick={() => navigate("/orders")}>Till varukorgen styled btn</TurqouiseButton>
     </section>
   );
 }
