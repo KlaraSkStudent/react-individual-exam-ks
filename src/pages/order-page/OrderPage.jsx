@@ -29,7 +29,7 @@ function OrderPage() {
       {currentOrders()}
       {isCart && (
         <>
-          <TurquoiseButton>Skicka order</TurquoiseButton>
+          <TurquoiseButton onClick={() => navigate("/tickets")}>Skicka order</TurquoiseButton>
           <p>Totalt värde på order</p>
           <span>{totalPrice}</span>
         </>
