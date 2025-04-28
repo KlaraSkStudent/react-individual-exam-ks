@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import StyledButton from "../Button/Button";
-import { TurqouiseButton } from "../Button/Button.styles";
 import EventInfo from "../event-info/EventInfo";
 import useCartStore from "../../stores/useCartStore";
 
@@ -19,7 +18,7 @@ function TicketCounter({ isSingleEventPage, event }) {
       setCartItemValue(0);
     }
 
-    console.log(cart);
+    // console.log(cart);
   }, [cart]);
 
   return (
@@ -29,7 +28,6 @@ function TicketCounter({ isSingleEventPage, event }) {
 
       <span>{cartItemValue}</span>
       <StyledButton onClick={() => increase(event)}>+</StyledButton>
-      <TurqouiseButton>Lägg i varukorgen</TurqouiseButton>
     </div>
   );
 }
