@@ -4,7 +4,8 @@ import { useState, useEffect } from "react";
 import { useFetch } from "../../hooks/useFetch";
 import EventInfo from "../../components/event-info/EventInfo";
 import TicketCounter from "../../components/ticket-counter/TicketCounter";
-import { TurquoiseButton } from "../../components/Button/Button.styles";
+import { TurquoiseButton } from "../../components-styled/buttons/Button.styles";
+
 import { useNavigate } from "react-router-dom";
 
 function SingleEventsPage() {

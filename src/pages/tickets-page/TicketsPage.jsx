@@ -1,22 +1,26 @@
-import useCartStore from "../../stores/useCartStore";
-import { useEffect } from "react";
 import Ticket from "../../components/ticket/Ticket";
 import List from "../../components/list/List";
+import useBookedTicketsStore from "../../stores/useBookedTicketsStore";
+import { StyledList, TicketsList } from "../../components-styled/lists/List.styles";
 
 function TicketsPage() {
-  const { cart } = useCartStore();
+  const { bookedTickets } = useBookedTicketsStore();
 
-  useEffect(() => {}, [cart]);
-  // ... Här slutade jag för dagen. Funderar på om jag ska återanvända List och kombinera med ticket på något vis.
-  const createTickets = () => {
-    cart.map((event) => {
-      console.log(event.tickets);
-      // <List events={cart.tickets} />
-      <Ticket ticket={event.tickets} />;
-    });
-  };
-
-  return <section className="page page--gradient">{createTickets()}</section>;
+  return (
+    <section className="page page--gradient">
+      {bookedTickets &&
+        bookedTickets.map((event) => (
+          <TicketsList key={event.id}>
+            {event.name}
+            {event.tickets.map((ticket) => (
+              <TicketsList key={ticket.uuid}>
+                <Ticket ticket={ticket} eventName={event.name} />
+              </TicketsList>
+            ))}
+          </TicketsList>
+        ))}
+    </section>
+  );
 }
 
 export default TicketsPage;

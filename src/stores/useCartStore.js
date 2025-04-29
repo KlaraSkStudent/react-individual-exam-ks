@@ -1,16 +1,11 @@
 import { create } from "zustand";
-import { v4 as uuidv4 } from "uuid";
+
+import convertUuidTo5 from "../utils/convertUuidTo5";
 
 const useCartStore = create((set) => ({
   cart: [],
 
-  // * Om eventet inte finns i cart läggs objektet till. Key value quantity skapas och läggs till med 1. ItemPriceTotal skapas och läggs till med priset för eventet.
-
-  // * Om eventet redan finns i cart ökas dess quantity med 1. itemPriceTotal uppdateras genom att eventets pris multipliceras med eventets quantity + 1, eftersom quantity ännu inte hunnit uppdateras med plus 1 innan ökningen av priset.
-
-  // * Första gången eventet läggs till får det en första sittplats på nr 200. Därefter tittar vi vilket det sista indexets värde är genom at(-1) och adderar 1. På så vis får biljett 2 nr 201, biljett 3, 203 osv.
-
-  // * Testar även att göra en variant där varje nytt objekt får en key med tickets. I Tickets läggs ett objekt med biljettinfo (sektion, platsreservation, uuid)
+  // * Om eventet inte finns i cart läggs objektet till. Samtidigt skapas quantity och ItemPriceTotal och läggs till som nycklar i objektet. För att hålla ordning på reserverade biljetter skapas en array med tickets. Varje ticket får en sektion, ett uuid genom en utilsfunktion och en sittplats. Biljett nr 1 i varje event får sittplats 1. När en andra biljett läggs till i varukorgen kollar vi efter sista indexets värde m.h.a. at(-1) och lägger på 1. Då får biljett 2 sittplats 2 osv.
 
   increase: (item) => {
     set((state) => {
@@ -23,11 +18,7 @@ const useCartStore = create((set) => ({
                   ...cartItem,
                   quantity: cartItem.quantity + 1,
                   itemPriceTotal: cartItem.price * (cartItem.quantity + 1),
-                  seats: [...cartItem.seats, cartItem.seats.at(-1) + 1],
-                  tickets: [
-                    ...cartItem.tickets,
-                    { name: cartItem.name, uuid: uuidv4(), section: "A", seat: cartItem.tickets.at(-1).seat + 1 },
-                  ],
+                  tickets: [...cartItem.tickets, { uuid: convertUuidTo5(), section: "A", seat: cartItem.tickets.at(-1).seat + 1 }],
                 }
               : cartItem
           ),
@@ -40,9 +31,7 @@ const useCartStore = create((set) => ({
             ...item,
             quantity: 1,
             itemPriceTotal: item.price * 1,
-            seats: [200],
-            uuid: uuidv4(),
-            tickets: [{ name: item.name, uuid: uuidv4(), section: "A", seat: 1 }],
+            tickets: [{ uuid: convertUuidTo5(), section: "A", seat: 1 }],
           },
         ],
       };
@@ -60,7 +49,7 @@ const useCartStore = create((set) => ({
                   ...cartItem,
                   quantity: cartItem.quantity - 1,
                   itemPriceTotal: cartItem.itemPriceTotal - cartItem.price,
-                  seats: cartItem.seats.slice(0, -1),
+                  tickets: cartItem.tickets.slice(0, -1),
                 }
               : cartItem
           ),
@@ -69,6 +58,8 @@ const useCartStore = create((set) => ({
       return { cart: state.cart.filter((item) => item.id !== event.id) };
     });
   },
+
+  deleteCart: () => set({ cart: [] }),
 }));
 
 export default useCartStore;

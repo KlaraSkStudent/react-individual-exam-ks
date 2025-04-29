@@ -2,10 +2,11 @@ import List from "../../components/list/List";
 import { useFetch } from "../../hooks/useFetch";
 import Header from "../../components/header/Header";
 import Button from "@mui/material/Button";
-
+import ListItem from "../../components/list-item/ListItem";
 import { useNavigate } from "react-router-dom";
 import SearchForm from "../../components/searchform/SearchForm";
-import { TurquoiseButton } from "../../components/Button/Button.styles";
+import { TurquoiseButton } from "../../components-styled/buttons/Button.styles";
+import { EventsList } from "../../components-styled/lists/List.styles";
 
 function EventsPage() {
   const navigate = useNavigate();
@@ -17,14 +18,25 @@ function EventsPage() {
 
   if (isError) return <div>Error!</div>;
 
+  // * as={"a"} omvandlar den stylade komponenten till en a-tag. A-taggar används för navigation och buttons för när "knappen" gör något mer än att bara navigera (t ex skicka ett formulär, öppna en modal etc.).
+
   return (
     <section className="page">
       <Header title={"Events"} />
       <SearchForm />
-      {events && <List events={events} />}
+      {/* {events && <List events={events} />} */}
+
+      {events && (
+        <EventsList>
+          {events.map((event) => {
+            return <ListItem key={event.id} event={event} />;
+          })}
+        </EventsList>
+      )}
       {/* <Button variant="contained" sx={{ backgroundColor: "#37AEAB", fontFamily: "Fira Sans" }} onClick={() => navigate("/orders")}>
         Till varukorgen
       </Button> */}
+
       <TurquoiseButton as={"a"} onClick={() => navigate("/orders")}>
         Till varukorgen styled btn
       </TurquoiseButton>
