@@ -2,43 +2,48 @@ import { useEffect, useState } from "react";
 import Header from "../../components/header/Header";
 import TicketCounter from "../../components/ticket-counter/TicketCounter";
 import useCartStore from "../../stores/useCartStore";
-import { TurquoiseButton } from "../../components/Button/Button.styles";
+import { TurquoiseButton } from "../../components-styled/buttons/Button.styles";
 import { useNavigate } from "react-router-dom";
+import useBookedTicketsStore from "../../stores/useBookedTicketsStore";
 
 function OrderPage() {
-  const { cart } = useCartStore();
+  const { cart, deleteCart } = useCartStore();
   const [isCart, setIsCart] = useState(true);
   const [totalPrice, setTotalPrice] = useState();
   const navigate = useNavigate();
+  const { bookTickets, bookedTickets } = useBookedTicketsStore();
 
   const currentOrders = () => cart.map((cartItem) => <TicketCounter key={cartItem.id} event={cartItem} />);
-  console.log(cart);
 
   useEffect(() => {
+    // * När varukorgen är tom slås setIsCart av. När setIsCart är false visas knappen Gå till events istället för gå till varukorg.
     cart.length === 0 && setIsCart(false);
 
+    // *
     const total = cart.reduce((acc, item) => acc + item.itemPriceTotal, 0);
     setTotalPrice(total);
-    console.log(totalPrice);
   }, [cart]);
 
+  // * Lägger reserverade biljetter från cart till in i bokade biljetter i useBookedTicketsStore. Tömmer varukorgen med deleteCart från useCartStore.
+  const orderTickets = () => {
+    bookTickets(cart);
+    // deleteCart(cart);
+    deleteCart();
+    navigate("/tickets");
+  };
+
   return (
-    // * as={"a"} omvandlar den stylade komponenten till en a-tag. A-taggar används för navigation och buttons för när "knappen" gör något mer än att bara navigera (t ex skicka ett formulär, öppna en modal etc.).
     <section className="page">
       <Header title={"Order"} />
       {currentOrders()}
       {isCart && (
         <>
-          <TurquoiseButton>Skicka order</TurquoiseButton>
+          <TurquoiseButton onClick={orderTickets}>Skicka order</TurquoiseButton>
           <p>Totalt värde på order</p>
           <span>{totalPrice}</span>
         </>
       )}
-      {!isCart && (
-        <TurquoiseButton as={"a"} onClick={() => navigate("/events")}>
-          Gå till events
-        </TurquoiseButton>
-      )}
+      {!isCart && <TurquoiseButton onClick={() => navigate("/events")}>Gå till events</TurquoiseButton>}
     </section>
   );
 }

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import StyledButton from "../Button/Button";
+import { StyledButton } from "../../components-styled/buttons/Button.styles";
 import EventInfo from "../event-info/EventInfo";
 import useCartStore from "../../stores/useCartStore";
 
@@ -17,8 +17,6 @@ function TicketCounter({ isSingleEventPage, event }) {
     } else {
       setCartItemValue(0);
     }
-
-    // console.log(cart);
   }, [cart]);
 
   return (
