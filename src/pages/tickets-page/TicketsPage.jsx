@@ -11,10 +11,9 @@ function TicketsPage() {
       {bookedTickets &&
         bookedTickets.map((event) => (
           <TicketsList key={event.id}>
-            {event.name}
             {event.tickets.map((ticket) => (
               <TicketsList key={ticket.uuid}>
-                <Ticket ticket={ticket} eventName={event.name} />
+                <Ticket ticket={ticket} event={event} eventLocation={event.where} eventTime={event.when} />
               </TicketsList>
             ))}
           </TicketsList>

@@ -1,4 +1,12 @@
-import { StyledButton, FancyButton, SubmitButton, TurquoiseButton } from "./Button.styles";
+import {
+  StyledButton,
+  FancyButton,
+  SubmitButton,
+  TurquoiseButton,
+  CountButton,
+  CountButtonDecrease,
+  CountButtonIncrease,
+} from "./Button.styles";
 
 export default StyledButton;
-export { FancyButton, SubmitButton, TurquoiseButton };
+export { FancyButton, SubmitButton, TurquoiseButton, CountButton, CountButtonDecrease, CountButtonIncrease };

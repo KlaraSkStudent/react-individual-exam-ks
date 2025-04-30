@@ -31,7 +31,7 @@ const useCartStore = create((set) => ({
             ...item,
             quantity: 1,
             itemPriceTotal: item.price * 1,
-            tickets: [{ uuid: convertUuidTo5(), section: "A", seat: 1 }],
+            tickets: [{ uuid: convertUuidTo5(), section: "A", seat: 1, info: "bring umbrella" }],
           },
         ],
       };

@@ -33,18 +33,20 @@ function OrderPage() {
   };
 
   return (
-    <section className="page">
+    <>
       <Header title={"Order"} />
-      {currentOrders()}
-      {isCart && (
-        <>
-          <TurquoiseButton onClick={orderTickets}>Skicka order</TurquoiseButton>
-          <p>Totalt värde på order</p>
-          <span>{totalPrice}</span>
-        </>
-      )}
-      {!isCart && <TurquoiseButton onClick={() => navigate("/events")}>Gå till events</TurquoiseButton>}
-    </section>
+      <section className="page__section">
+        {currentOrders()}
+        {isCart && (
+          <>
+            <TurquoiseButton onClick={orderTickets}>Skicka order</TurquoiseButton>
+            <p>Totalt värde på order</p>
+            <span>{totalPrice}</span>
+          </>
+        )}
+        {!isCart && <TurquoiseButton onClick={() => navigate("/events")}>Gå till events</TurquoiseButton>}
+      </section>
+    </>
   );
 }
 

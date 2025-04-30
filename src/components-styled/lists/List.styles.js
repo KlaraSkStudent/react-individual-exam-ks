@@ -8,5 +8,5 @@ export const EventsList = styled(StyledList)`
   background: #5e5e5e;
 `;
 export const TicketsList = styled(StyledList)`
-  background: #b7b7e8;
+  // background: #b7b7e8;
 `;
