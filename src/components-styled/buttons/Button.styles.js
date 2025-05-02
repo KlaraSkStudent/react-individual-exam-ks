@@ -16,8 +16,11 @@ export const StyledButton = styled.button`
 export const TurquoiseButton = styled(StyledButton)`
   background: var(--turquoise);
   padding: 0.75rem 2rem;
+  margin: 1.25rem 0rem;
   border-radius: 3px;
-  font: var(--fira-sans-1-375rem-semibold);
+  font-family: var(--fira-sans);
+  font-size: var(--lg);
+  font-weight: var(--semibold);
 `;
 
 export const CountButton = styled(StyledButton)`
@@ -30,12 +33,16 @@ export const CountButton = styled(StyledButton)`
 export const CountButtonDecrease = styled(StyledButton)`
   border-right: 1px solid var(--pink);
   padding: 0.5rem 0rem;
-  font: var(--fira-sans-1-75rem-reg);
+  font-family: var(--fira-sans);
+  font-size: var(--xl);
+  font-weight: var(--semibold);
 `;
 export const CountButtonIncrease = styled(StyledButton)`
   border-left: 1px solid var(--pink);
   padding: 0.5rem 0rem;
-  font: var(--fira-sans-1-75rem-reg);
+  font-family: var(--fira-sans);
+  font-size: var(--xl);
+  font-weight: var(--semibold);
 `;
 
 export const FancyButton = styled(StyledButton)`

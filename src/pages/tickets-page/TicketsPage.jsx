@@ -15,7 +15,7 @@ function TicketsPage() {
       {bookedTickets &&
         bookedTickets.map((event) => (
           <TicketsList key={event.id}>
-            <h2 className="heading-2 font-white">{event.name}</h2>
+            <h2 className="title-1 font-white">{event.name}</h2>
             <Swiper effect="cards" grabCursor="true" slidesPerView={1.15}>
               {event.tickets.map((ticket) => (
                 <SwiperSlide key={ticket.uuid}>

@@ -44,8 +44,6 @@
 }
 
 .ticket__about {
-  font: var(--fira-sans-md-semibold);
-  color: var(--grey-opacity-70);
   padding: 0.5rem 0rem;
 }
 
@@ -60,8 +58,6 @@
 }
 
 .ticket__seat {
-  font: var(--fira-sans-s-reg);
-  color: var(--grey-opacity-60);
 }
 
 .ticket__border-left {
@@ -81,8 +77,6 @@
 }
 
 .ticket__uuid {
-  color: var(--grey-opacity-40);
   align-self: center;
-  font: var(--fira-sans-sm-bold);
   letter-spacing: 0.2rem;
 }

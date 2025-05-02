@@ -30,7 +30,7 @@
   --grey-opacity-06: rgba(0, 0, 0, 0.06);
   --grey-opacity-09: rgba(0, 0, 0, 0.09);
   --gradient-purple-pink: linear-gradient(to top, #231f42 50%, #f56b9a);
-  --text-drop-shadow: 1px 1px var(--pink);
+  --drop-shadow: 1px 1px var(--pink);
   --border--grey-dotted: dotted 2px var(--grey-opacity-40);
 
   /* ===== Fonts ===== */
@@ -59,23 +59,45 @@
   --xs: 0.75rem;
 
   --bold: 700;
-  --semibold: 600;
+  --semibold: 500;
   --regular: 400;
 }
 
 /* ===== Fonts ===== */
-.heading-1 {
+.title-1 {
   font-family: var(--sansita);
   font-size: var(--2xl);
 }
-.heading-2 {
+.title-2 {
   font-family: var(--sansita);
   font-size: var(--xl);
 }
 
-.heading-3 {
+.title-3 {
   font-family: var(--sansita);
   font-size: var(--lg);
+}
+
+.subtitle-1 {
+  font-family: var(--fira-sans);
+  font-size: var(--2xl);
+  font-weight: var(--bold);
+}
+.subtitle-2 {
+  font-family: var(--fira-sans);
+  font-size: var(--xl);
+  font-weight: var(--regular);
+}
+.subtitle-3 {
+  font-family: var(--fira-sans);
+  font-size: var(--lg);
+  font-weight: var(--semibold);
+}
+
+.subtitle-4 {
+  font-family: var(--fira-sans);
+  font-size: var(--xs);
+  font-weight: var(--semibold);
 }
 
 .text-body {
@@ -95,6 +117,17 @@
   color: var(--turquoise);
 }
 
+.font-grey-40-op {
+  color: var(--grey-opacity-40);
+}
+.font-grey-70-op {
+  color: var(--grey-opacity-70);
+}
+
+.font-shadow {
+  text-shadow: var(--drop-shadow);
+}
+
 .font-white-80-op {
   color: var(--white-opacity-80);
 }
@@ -106,7 +139,7 @@
 /* ===== Basic styling ===== */
 .app {
   outline: 1pt solid salmon;
-  height: 100vh;
+  /* height: 100vh; */
   max-width: 500px;
   margin: auto;
 }

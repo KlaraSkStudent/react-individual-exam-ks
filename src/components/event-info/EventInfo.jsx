@@ -8,9 +8,7 @@ function EventInfo({ event }) {
   return (
     <section className={`event-info grid-row-1-span-3-columns ${location.pathname === "/orders" && `event-info--order-page`}`}>
       <h2
-        className={`event-info__artist heading-2 font-pink ${
-          location.pathname === "/orders" && `event-info__artist--order-page heading-3 `
-        }`}
+        className={`event-info__artist title-2 font-pink ${location.pathname === "/orders" && `event-info__artist--order-page title-3 `}`}
       >
         {event.name}
       </h2>

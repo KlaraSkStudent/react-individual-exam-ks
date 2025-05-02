@@ -1,7 +1,11 @@
+* {
+  /* outline: 1px solid salmon; */
+}
+
 .list-item {
+  margin: 1.5rem 0rem;
 }
 .list-item__link {
-  color: var(--white);
   text-decoration: none;
   gap: 1rem;
 }
@@ -18,28 +22,27 @@
 }
 
 .list-item__date {
-  font-family: "Fira Sans";
-  font-size: 0.625rem;
+  /* font-family: "Fira Sans";
+  font-size: 0.625rem; */
 }
 
 .list-item__info-div {
   border-bottom: solid 1px var(--white-opacity-30);
   flex: 1;
   justify-content: space-between;
-  margin-bottom: 0.5rem;
 }
 
 .list-item__info-div-inner {
   text-align: start;
-  font-size: 0.5rem;
-  gap: 0.2rem;
 
   justify-content: space-between;
+  padding-bottom: 0.25rem;
 }
 
 .list-item__subtitle {
 }
 .list-item__location {
+  padding: 0.25rem 0rem;
 }
 .list-item__from {
 }

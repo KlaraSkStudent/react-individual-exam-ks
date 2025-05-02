@@ -42,8 +42,8 @@ function OrderPage() {
         {isCart && (
           <>
             <TurquoiseButton onClick={orderTickets}>Skicka order</TurquoiseButton>
-            <p className="order__total-text">Totalt värde på order</p>
-            <span className="order__total-price">{totalPrice}</span>
+            <p className="order__total-text text-body font-white-80-op font-italic">Totalt värde på order</p>
+            <span className="order__total-price subtitle-1 font-white font-shadow">{totalPrice}</span>
           </>
         )}
         {!isCart && <TurquoiseButton onClick={() => navigate("/events")}>Gå till events</TurquoiseButton>}

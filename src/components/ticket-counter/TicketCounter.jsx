@@ -22,10 +22,14 @@ function TicketCounter({ isSingleEventPage, event }) {
 
   return (
     <div className="tickets-counter border-pink ">
-      {isSingleEventPage ? <p className="grid-row-1-span-3-columns tickets-counter__top">{cartItemTotal}</p> : <EventInfo event={event} />}
+      {isSingleEventPage ? (
+        <p className="grid-row-1-span-3-columns tickets-counter__top subtitle-1 font-white">{cartItemTotal}</p>
+      ) : (
+        <EventInfo event={event} />
+      )}
       <CountButtonDecrease onClick={() => decrease(event)}>-</CountButtonDecrease>
 
-      <span className="tickets-counter__cart-item-value">{cartItemValue}</span>
+      <span className="tickets-counter__cart-item-value subtitle-2 font-white">{cartItemValue}</span>
       <CountButtonIncrease onClick={() => increase(event)}>+</CountButtonIncrease>
     </div>
   );

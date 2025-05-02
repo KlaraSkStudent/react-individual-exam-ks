@@ -1,8 +1,8 @@
 .order__total-text {
-  font: var(--fira-sans-md-reg-italic);
+  /* font: var(--fira-sans-md-reg-italic); */
 }
 
 .order__total-price {
-  font: var(--fira-sans-lg-bold);
-  text-shadow: var(--text-drop-shadow);
+  /* font: var(--fira-sans-lg-bold);
+  text-shadow: var(--text-drop-shadow); */
 }

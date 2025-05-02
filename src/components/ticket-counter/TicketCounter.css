@@ -3,21 +3,17 @@
   grid-template-columns: 1fr 1.5fr 1fr;
   margin: auto;
 
-  margin-bottom: 5rem;
   max-width: 250px;
   align-items: center;
   border-radius: 3px;
 }
 
 .tickets-counter__cart-item-value {
-  font: var(--fira-sans-1-75rem-reg);
 }
 
 .tickets-counter__top {
   border-bottom: 1px solid var(--pink);
   padding: 1rem;
-  font: var(--fira-sans-lg-bold);
-  text-shadow: var(--text-drop-shadow);
 }
 
 .border-pink {
