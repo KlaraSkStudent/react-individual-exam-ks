@@ -1,7 +1,9 @@
-@import url("https://fonts.googleapis.com/css2?family=Sansita:ital,wght@0,400;0,700;0,800;0,900;1,400;1,700;1,800;1,900&display=swap");
-
 @import url("https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
 
+@font-face {
+  font-family: "Sansita One";
+  src: url("assets/fonts/SansitaOne.ttf");
+}
 * {
   box-sizing: border-box;
   margin: 0;
@@ -15,38 +17,109 @@
   --pink: #f56b9a;
   --turquoise: #37aeab;
   --white: #fafafa;
+  --white-opacity-80: rgba(250, 250, 250, 0.8);
   --white-opacity-30: rgba(250, 250, 250, 0.3);
+  --white-opacity-10: rgba(250, 250, 250, 0.1);
+  --white-opacity-70: rgba(250, 250, 250, 0.7);
   --grey-opacity-80: rgba(0, 0, 0, 0.8);
   --grey-opacity-70: rgba(0, 0, 0, 0.7);
   --grey-opacity-60: rgba(0, 0, 0, 0.6);
   --grey-opacity-40: rgba(0, 0, 0, 0.4);
   --grey-opacity-10: rgba(0, 0, 0, 0.1);
+  --grey-opacity-03: rgba(0, 0, 0, 0.03);
+  --grey-opacity-06: rgba(0, 0, 0, 0.06);
+  --grey-opacity-09: rgba(0, 0, 0, 0.09);
   --gradient-purple-pink: linear-gradient(to top, #231f42 50%, #f56b9a);
+  --text-drop-shadow: 1px 1px var(--pink);
+  --border--grey-dotted: dotted 2px var(--grey-opacity-40);
 
-  --title: 2rem;
+  /* ===== Fonts ===== */
+  --fira-sans-lg-bold: 2rem "Fira Sans", sans-serif;
+  --fira-sans-sm-bold: 700 0.625rem "Fira Sans", sans-serif;
+  --fira-sans-1-375rem-semibold: 600 1.375rem "Fira Sans", sans-serif;
+  --fira-sans-md-semibold: 600 18px "Fira Sans", sans-serif;
+  --fira-sans-1-75rem-reg: 400 1.75rem "Fira Sans", sans-serif;
+  --fira-sans-s-reg: 400 1rem "Fira Sans", sans-serif;
+  --fira-sans-0-875rem-reg: 350 0.875rem "Fira Sans", sans-serif;
+  --fira-sans-md-reg-italic: italic 400 1.2rem "Fira Sans", sans-serif;
+  --fira-sans-1rem-reg-italic: italic 400 1rem "Fira Sans", sans-serif;
+  --sansita-2-2rem-reg: 400 1.5rem "Sansita One", sans-serif;
+  --sansita-2rem-reg: 400 2rem "Sansita One", sans-serif;
+  --sansita-1-5rem-reg: 400 1.5rem "Sansita One", sans-serif;
+
+  --fira-sans: "Fira Sans", sans-serif;
+  --sansita: "Sansita One", sans-serif;
+
+  --2xl: 2.5rem;
+  --xl: 2rem;
+  --lg: 1.5rem;
+  --md: 1.25rem;
+  --base: 1rem;
+  --sm: 0.875rem;
+  --xs: 0.75rem;
+
+  --bold: 700;
+  --semibold: 600;
+  --regular: 400;
+}
+
+/* ===== Fonts ===== */
+.heading-1 {
+  font-family: var(--sansita);
+  font-size: var(--2xl);
+}
+.heading-2 {
+  font-family: var(--sansita);
+  font-size: var(--xl);
+}
+
+.heading-3 {
+  font-family: var(--sansita);
+  font-size: var(--lg);
+}
+
+.text-body {
+  font-family: var(--fira-sans);
+  font-size: var(--base);
+}
+
+.font-pink {
+  color: var(--pink);
+}
+
+.font-white {
+  color: var(--white);
+}
+
+.font-turquoise {
+  color: var(--turquoise);
+}
+
+.font-white-80-op {
+  color: var(--white-opacity-80);
+}
+
+.font-italic {
+  font-style: italic;
 }
 
 /* ===== Basic styling ===== */
-
 .app {
   outline: 1pt solid salmon;
-
   height: 100vh;
   max-width: 500px;
   margin: auto;
-  font-family: "Sansita", sans-serif;
 }
 
 .page {
-  align-items: center;
   background-color: var(--purple);
   height: 100vh;
-  color: var(--white);
   text-align: center;
 }
 
 .page__section {
   height: 100%;
+  margin: auto;
 }
 
 .page--gradient {
@@ -75,6 +148,9 @@
   grid-column: 2;
 }
 
+.grid-row-1 {
+  grid-row: 1;
+}
 .grid-row-2 {
   grid-row: 2;
   height: 100%;
@@ -83,11 +159,4 @@
 .grid-row-1-span-3-columns {
   grid-row: 1;
   grid-column: span 3;
-}
-
-/* ===== Fonts ===== */
-
-.title {
-  font-size: var(--title);
-  color: var(--pink);
 }

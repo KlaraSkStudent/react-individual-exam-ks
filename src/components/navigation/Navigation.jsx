@@ -1,6 +1,6 @@
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import "./Navigation.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import BottomNavigation from "@mui/material/BottomNavigation";
 import BottomNavigationAction from "@mui/material/BottomNavigationAction";
 import { Home, Event, ShoppingBasket } from "@mui/icons-material";
@@ -10,10 +10,15 @@ function Navigation() {
   const [value, setValue] = useState(0);
 
   const navigate = useNavigate();
+  const location = useLocation();
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
+
+  useEffect(() => {
+    console.log(`Nuvarande location: ${location.pathname}`);
+  }, [location]);
 
   return (
     <nav>
@@ -22,7 +27,7 @@ function Navigation() {
         value={value}
         // & och klassnamn som hittas via inspektorn i webbläsaren: väljer ut css-klassen och kör över standardstylingen
         sx={{
-          "& .css-1kcvi62-MuiBottomNavigationAction-label": { fontFamily: "Sansita" },
+          "& .css-1kcvi62-MuiBottomNavigationAction-label": { fontFamily: "Fira Sans", fontWeight: 500 },
         }}
         onChange={handleChange}
       >
@@ -30,21 +35,21 @@ function Navigation() {
           label="Home"
           icon={<Home />}
           onClick={() => navigate("/")}
-          sx={{ "&.Mui-selected": { color: "#f56b9a" } }}
+          sx={{ "&.Mui-selected": { color: "var(--pink)" } }}
         />
 
         <BottomNavigationAction
           label="Events"
           icon={<Event />}
           onClick={() => navigate("/events")}
-          sx={{ "&.Mui-selected": { color: "#f56b9a" } }}
+          sx={{ "&.Mui-selected": { color: "var(--pink)" } }}
         />
 
         <BottomNavigationAction
           label="Orders"
           icon={<ShoppingBasket />}
           onClick={() => navigate("/orders")}
-          sx={{ "&.Mui-selected": { color: "#f56b9a" } }}
+          sx={{ "&.Mui-selected": { color: "var(--pink)" } }}
         />
       </BottomNavigation>
     </nav>

@@ -3,7 +3,7 @@ import "./Header.css";
 function Header({ title }) {
   return (
     <header className="header">
-      <h1 className="title">{title}</h1>
+      <h1 className="heading-1 font-pink">{title}</h1>
     </header>
   );
 }

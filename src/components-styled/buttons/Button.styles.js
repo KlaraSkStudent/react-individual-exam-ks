@@ -4,16 +4,12 @@ export const StyledButton = styled.button`
   border: none;
   color: ${(props) => (props.variant === "outline" ? "#4caf50" : "#FAFAFA")};
   background: none;
-  // font-weight: 700;
-  // font-size: 1.5rem;
   transition: 0.5s all ease-out;
-
   cursor: pointer;
-
   width: 100%;
-
   &:hover {
-    background-color: #fafafa;
+    background-color: var(--white);
+    color: var(--turquoise);
   }
 `;
 
@@ -21,10 +17,12 @@ export const TurquoiseButton = styled(StyledButton)`
   background: var(--turquoise);
   padding: 0.75rem 2rem;
   border-radius: 3px;
+  font: var(--fira-sans-1-375rem-semibold);
 `;
 
 export const CountButton = styled(StyledButton)`
   grid-column: ${(props) => (props.variant === "column-3" ? "3" : "1")};
+
   border-top: 1px solid var(--pink);
   border-right: ${(props) => (props.variant === "1px solid var(--pink)" ? "none" : "1")};
 `;
@@ -32,10 +30,12 @@ export const CountButton = styled(StyledButton)`
 export const CountButtonDecrease = styled(StyledButton)`
   border-right: 1px solid var(--pink);
   padding: 0.5rem 0rem;
+  font: var(--fira-sans-1-75rem-reg);
 `;
 export const CountButtonIncrease = styled(StyledButton)`
   border-left: 1px solid var(--pink);
   padding: 0.5rem 0rem;
+  font: var(--fira-sans-1-75rem-reg);
 `;
 
 export const FancyButton = styled(StyledButton)`

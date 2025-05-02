@@ -1,11 +1,12 @@
 import List from "../../components/list/List";
-import { useFetch } from "../../hooks/useFetch";
+import { useFetch } from "../../api/useFetch";
 import Header from "../../components/header/Header";
 import ListItem from "../../components/list-item/ListItem";
 import { useNavigate } from "react-router-dom";
 import SearchForm from "../../components/searchform/SearchForm";
 import { TurquoiseButton } from "../../components-styled/buttons/Button.styles";
 import { EventsList } from "../../components-styled/lists/List.styles";
+import "./EventsPage.css";
 
 function EventsPage() {
   const navigate = useNavigate();

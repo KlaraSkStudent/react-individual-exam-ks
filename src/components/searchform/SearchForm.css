@@ -1,0 +1,31 @@
+.form {
+  margin-bottom: 3rem;
+  cursor: pointer;
+  background-color: var(--white-opacity-10);
+  border-radius: 3px;
+}
+
+.form__label {
+  border: none;
+
+  padding: 0.5rem 0rem;
+}
+
+.form__input {
+  /* opacity: 0; */
+  border: none;
+  color: var(--white);
+  background: none;
+  width: 100%;
+}
+
+.form__input:focus {
+  outline: none;
+}
+
+.form:focus {
+}
+
+.form__search {
+  margin: 0.5rem 0.75rem;
+}

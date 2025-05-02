@@ -5,8 +5,8 @@ export const StyledList = styled.ul`
 `;
 
 export const EventsList = styled(StyledList)`
-  background: #5e5e5e;
+  // background: #5e5e5e;
 `;
 export const TicketsList = styled(StyledList)`
-  // background: #b7b7e8;
+  // padding-top: 40%;
 `;
