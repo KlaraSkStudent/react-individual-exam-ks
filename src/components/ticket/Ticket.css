@@ -31,15 +31,7 @@
   padding-left: 0.25rem;
 }
 
-.ticket__subtitle {
-  /* font: var(--fira-sans-sm-bold);
-  color: var(--grey-opacity-40); */
-  /* padding: 0rem 1rem 0rem 1rem; */
-}
-
 .ticket__artist {
-  /* font: var(--sansita-1-5rem-reg);
-  color: var(--pink); */
   padding: 1rem 0rem 1.25rem 0rem;
 }
 

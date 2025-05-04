@@ -23,13 +23,6 @@ export const TurquoiseButton = styled(StyledButton)`
   font-weight: var(--semibold);
 `;
 
-export const CountButton = styled(StyledButton)`
-  grid-column: ${(props) => (props.variant === "column-3" ? "3" : "1")};
-
-  border-top: 1px solid var(--pink);
-  border-right: ${(props) => (props.variant === "1px solid var(--pink)" ? "none" : "1")};
-`;
-
 export const CountButtonDecrease = styled(StyledButton)`
   border-right: 1px solid var(--pink);
   padding: 0.5rem 0rem;

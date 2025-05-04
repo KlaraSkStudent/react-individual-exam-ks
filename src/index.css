@@ -136,30 +136,34 @@
   font-style: italic;
 }
 
-/* ===== Basic styling ===== */
+/* ===== General ===== */
 .app {
-  outline: 1pt solid salmon;
   /* height: 100vh; */
   max-width: 500px;
-  margin: auto;
+  width: 100%;
+  margin: 0 auto;
 }
 
 .page {
   background-color: var(--purple);
-  height: 100vh;
+  min-height: calc(100vh - 56px);
   text-align: center;
 }
 
 .page__section {
   height: 100%;
-  margin: auto;
+  margin: 0rem auto 8rem auto;
+}
+
+.page__section--100vh {
+  height: 100vh;
 }
 
 .page--gradient {
   background-color: none;
   background-image: var(--gradient-purple-pink);
 }
-/* ===== Flex och grid ===== */
+/* ===== Flex & grid ===== */
 
 .flex {
   display: flex;

@@ -1,14 +1,10 @@
 .tickets-counter {
   display: grid;
   grid-template-columns: 1fr 1.5fr 1fr;
-  margin: auto;
-
+  margin: 0rem auto 2rem auto;
   max-width: 250px;
   align-items: center;
   border-radius: 3px;
-}
-
-.tickets-counter__cart-item-value {
 }
 
 .tickets-counter__top {

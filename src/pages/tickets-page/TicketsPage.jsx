@@ -1,10 +1,12 @@
 import Ticket from "../../components/ticket/Ticket";
-import List from "../../components/list/List";
 import useBookedTicketsStore from "../../stores/useBookedTicketsStore";
-import { TicketsList } from "../../components-styled/lists/List.styles";
 import "./TicketsPage.css";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
+
+import { EffectCards } from "swiper/modules";
+import "swiper/css/effect-cards";
+
 import "./TicketsPage.css";
 
 function TicketsPage() {
@@ -14,16 +16,16 @@ function TicketsPage() {
     <section className=" tickets-page flex flex--column">
       {bookedTickets &&
         bookedTickets.map((event) => (
-          <TicketsList key={event.id}>
-            <h2 className="title-1 font-white">{event.name}</h2>
-            <Swiper effect="cards" grabCursor="true" slidesPerView={1.15}>
+          <ul key={event.id}>
+            <h2 className="subtitle-3 font-white tickets-page__title">{event.name}</h2>
+            <Swiper effect={"cards"} modules={[EffectCards]} grabCursor="true" slidesPerView={1.55}>
               {event.tickets.map((ticket) => (
                 <SwiperSlide key={ticket.uuid}>
                   <Ticket ticket={ticket} event={event} eventLocation={event.where} eventTime={event.when} />
                 </SwiperSlide>
               ))}
             </Swiper>
-          </TicketsList>
+          </ul>
         ))}
     </section>
   );

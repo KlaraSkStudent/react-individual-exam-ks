@@ -1,26 +1,10 @@
 /* Event-info används för artistens namn på SingleEventPage. På orderPage läggs specifiern event-info--order-page på.  */
 .event-info {
   margin-bottom: 5rem;
-  /* font: var(--sansita-2-2rem-reg);
-  color: var(--pink); */
 }
 .event-info--order-page {
   text-align: start;
   margin-bottom: 0rem;
   border-bottom: 1px solid var(--pink);
   padding: 0.5rem;
-}
-
-.event-info--order-page {
-  /* font: var(--sansita-1-5rem-reg); */
-}
-
-.event-info__div {
-  /* font: var(--fira-sans-0-875rem-reg);
-  color: var(--turquoise); */
-}
-
-.event-info__location {
-  /* font: var(--fira-sans-1rem-reg-italic);
-  color: var(--white-opacity-70); */
 }

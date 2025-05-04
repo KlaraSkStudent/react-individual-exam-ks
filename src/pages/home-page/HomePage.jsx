@@ -3,7 +3,7 @@ import "./HomePage.css";
 
 function HomePage() {
   return (
-    <section className="page__section logo grid grid--center">
+    <section className="page__section page__section--100vh logo grid grid--center">
       <div className="logo__container">
         <motion.img
           className="logo__animated logo__cross-1"

@@ -12,7 +12,7 @@ function RootLayout() {
   return (
     <>
       <main className={`page flex flex--column ${location.pathname === "/tickets" && "page--gradient"}`}>{<Outlet />}</main>
-      <Paper sx={{ width: 500, position: "fixed", bottom: 0 }}>
+      <Paper className="app" sx={{ position: "fixed", bottom: 0 }}>
         <Navigation />
       </Paper>
     </>
