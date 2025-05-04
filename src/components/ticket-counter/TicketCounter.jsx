@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { StyledButton } from "../../components-styled/buttons/Button.styles";
+import { CountButtonDecrease, CountButtonIncrease } from "../../components-styled/buttons/Button.styles";
 import EventInfo from "../event-info/EventInfo";
 import useCartStore from "../../stores/useCartStore";
+import "./TicketCounter.css";
 
 function TicketCounter({ isSingleEventPage, event }) {
   const [cartItemValue, setCartItemValue] = useState();
@@ -20,12 +21,16 @@ function TicketCounter({ isSingleEventPage, event }) {
   }, [cart]);
 
   return (
-    <div>
-      {isSingleEventPage ? <p>{cartItemTotal}</p> : <EventInfo event={event} />}
-      <StyledButton onClick={() => decrease(event)}>-</StyledButton>
+    <div className="tickets-counter border-pink ">
+      {isSingleEventPage ? (
+        <p className="grid-row-1-span-3-columns tickets-counter__top subtitle-1 font-white">{cartItemTotal}</p>
+      ) : (
+        <EventInfo event={event} />
+      )}
+      <CountButtonDecrease onClick={() => decrease(event)}>-</CountButtonDecrease>
 
-      <span>{cartItemValue}</span>
-      <StyledButton onClick={() => increase(event)}>+</StyledButton>
+      <span className="tickets-counter__cart-item-value subtitle-2 font-white">{cartItemValue}</span>
+      <CountButtonIncrease onClick={() => increase(event)}>+</CountButtonIncrease>
     </div>
   );
 }

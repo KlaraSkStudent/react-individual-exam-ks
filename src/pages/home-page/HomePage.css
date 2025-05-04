@@ -1,0 +1,44 @@
+.logo__container {
+  position: relative;
+}
+
+.logo__animated {
+  position: absolute;
+}
+
+.logo__cross-1 {
+  bottom: 50%;
+  left: 15%;
+}
+
+.logo__cross-2 {
+  bottom: 105%;
+  left: 55%;
+}
+
+.logo__cross-3 {
+  bottom: 55%;
+  left: 65%;
+}
+
+.logo__wave {
+  bottom: 80%;
+  left: 65%;
+}
+.logo__triangle {
+  bottom: 75%;
+  left: 25%;
+}
+.logo__circle {
+  bottom: 100%;
+  left: 18%;
+}
+
+.logo__dot-1 {
+  bottom: 115%;
+  left: 35%;
+}
+.logo__dot-2 {
+  bottom: 70%;
+  left: 70%;
+}

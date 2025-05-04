@@ -6,6 +6,8 @@ import { TurquoiseButton } from "../../components-styled/buttons/Button.styles";
 import { useNavigate } from "react-router-dom";
 import useBookedTicketsStore from "../../stores/useBookedTicketsStore";
 
+import "./OrderPage.css";
+
 function OrderPage() {
   const { cart, deleteCart } = useCartStore();
   const [isCart, setIsCart] = useState(true);
@@ -33,18 +35,20 @@ function OrderPage() {
   };
 
   return (
-    <section className="page">
+    <>
       <Header title={"Order"} />
-      {currentOrders()}
-      {isCart && (
-        <>
-          <TurquoiseButton onClick={orderTickets}>Skicka order</TurquoiseButton>
-          <p>Totalt värde på order</p>
-          <span>{totalPrice}</span>
-        </>
-      )}
-      {!isCart && <TurquoiseButton onClick={() => navigate("/events")}>Gå till events</TurquoiseButton>}
-    </section>
+      <section className="page__section order">
+        {currentOrders()}
+        {isCart && (
+          <>
+            <TurquoiseButton onClick={orderTickets}>Skicka order</TurquoiseButton>
+            <p className="order__total-text text-body font-white-80-op font-italic">Totalt värde på order</p>
+            <span className="order__total-price subtitle-1 font-white font-shadow">{totalPrice}</span>
+          </>
+        )}
+        {!isCart && <TurquoiseButton onClick={() => navigate("/events")}>Gå till events</TurquoiseButton>}
+      </section>
+    </>
   );
 }
 

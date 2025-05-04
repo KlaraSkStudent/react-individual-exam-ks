@@ -1,0 +1,39 @@
+.list-item {
+  margin: 1.5rem 0rem;
+}
+.list-item__link {
+  text-decoration: none;
+  gap: 1rem;
+}
+
+.list-item__date-div {
+  border: 1px solid var(--white);
+  border-radius: 3px;
+  min-width: 85px;
+  aspect-ratio: 1;
+}
+
+.list-item__date-inner-div {
+  gap: 0.25rem;
+}
+
+.list-item__info-div {
+  border-bottom: solid 1px var(--white-opacity-30);
+  flex: 1;
+  justify-content: space-between;
+}
+
+.list-item__info-div-inner {
+  text-align: start;
+
+  justify-content: space-between;
+  padding-bottom: 0.25rem;
+}
+
+.list-item__location {
+  padding: 0.25rem 0rem;
+}
+
+.list-item__price {
+  align-self: flex-end;
+}

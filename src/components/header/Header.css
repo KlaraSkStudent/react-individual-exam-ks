@@ -1,0 +1,8 @@
+.header {
+  padding: 1rem;
+}
+
+.header__title {
+  font: var(--sansita-2rem-reg);
+  color: var(--pink);
+}

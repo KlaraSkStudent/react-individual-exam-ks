@@ -1,52 +1,72 @@
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import "./Navigation.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import BottomNavigation from "@mui/material/BottomNavigation";
 import BottomNavigationAction from "@mui/material/BottomNavigationAction";
-import { Home, Event, ShoppingBasket } from "@mui/icons-material";
+import { Home, Event, ShoppingBasket, LocalActivity } from "@mui/icons-material";
+import "./Navigation.css";
+import { Badge, createTheme, ThemeProvider } from "@mui/material";
+import useCartStore from "../../stores/useCartStore";
+import useBookedTicketsStore from "../../stores/useBookedTicketsStore";
 
 function Navigation() {
   // * Håller koll på vilken ikon användaren befinner sig på.
   const [value, setValue] = useState(0);
 
+  const { count } = useCartStore();
+  const { bookedTickets } = useBookedTicketsStore();
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const theme = createTheme({
+    palette: { primary: { main: "#f56b9a" }, secondary: { main: "#231f42" } },
+  });
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
 
+  useEffect(() => {
+    console.log(`Nuvarande location: ${location.pathname}`);
+  }, [location]);
+
   return (
-    <nav>
-      <BottomNavigation
-        showLabels
-        value={value}
-        // & och klassnamn som hittas via inspektorn i webbläsaren: väljer ut css-klassen och kör över standardstylingen
-        sx={{
-          "& .css-1kcvi62-MuiBottomNavigationAction-label": { fontFamily: "Sansita" },
-        }}
-        onChange={handleChange}
-      >
-        <BottomNavigationAction
-          label="Home"
-          icon={<Home />}
-          onClick={() => navigate("/")}
-          sx={{ "&.Mui-selected": { color: "#f56b9a" } }}
-        />
+    <nav className="navigation">
+      <ThemeProvider theme={theme}>
+        {" "}
+        <BottomNavigation
+          showLabels
+          value={value}
+          // & och klassnamn som hittas via inspektorn i webbläsaren: väljer ut css-klassen och kör över standardstylingen
+          sx={{
+            "& .css-1kcvi62-MuiBottomNavigationAction-label": { fontFamily: "Fira Sans", fontWeight: 500 },
+          }}
+          onChange={handleChange}
+        >
+          <BottomNavigationAction label="Home" icon={<Home />} onClick={() => navigate("/")} />
+          <BottomNavigationAction label="Events" icon={<Event />} onClick={() => navigate("/events")} />
 
-        <BottomNavigationAction
-          label="Events"
-          icon={<Event />}
-          onClick={() => navigate("/events")}
-          sx={{ "&.Mui-selected": { color: "#f56b9a" } }}
-        />
+          <BottomNavigationAction
+            label="Orders"
+            icon={
+              <Badge badgeContent={count} color="primary">
+                <ShoppingBasket />
+              </Badge>
+            }
+            onClick={() => navigate("/orders")}
+          />
 
-        <BottomNavigationAction
-          label="Orders"
-          icon={<ShoppingBasket />}
-          onClick={() => navigate("/orders")}
-          sx={{ "&.Mui-selected": { color: "#f56b9a" } }}
-        />
-      </BottomNavigation>
+          <BottomNavigationAction
+            label="Tickets"
+            icon={
+              <Badge variant="dot" badgeContent={bookedTickets.length} color="secondary">
+                <LocalActivity />
+              </Badge>
+            }
+            onClick={() => navigate("/tickets")}
+          />
+        </BottomNavigation>
+      </ThemeProvider>
     </nav>
   );
 }

@@ -2,26 +2,44 @@ import styled from "styled-components";
 
 export const StyledButton = styled.button`
   border: none;
-  color: ${(props) => (props.variant === "outline" ? "#4caf50" : "#FFF")};
+  color: ${(props) => (props.variant === "outline" ? "#4caf50" : "#FAFAFA")};
   background: none;
-  font-weight: 700;
-  font-size: 1.5rem;
   transition: 0.5s all ease-out;
-  padding: 15px 32px;
   cursor: pointer;
-  border-radius: 3px;
-
+  width: 100%;
   &:hover {
-    background-color: #fafafa;
+    background-color: var(--white);
+    color: var(--turquoise);
   }
 `;
 
 export const TurquoiseButton = styled(StyledButton)`
   background: var(--turquoise);
+  padding: 0.75rem 2rem;
+  margin: 1.25rem 0rem;
+  border-radius: 3px;
+  font-family: var(--fira-sans);
+  font-size: var(--lg);
+  font-weight: var(--semibold);
+`;
+
+export const CountButtonDecrease = styled(StyledButton)`
+  border-right: 1px solid var(--pink);
+  padding: 0.5rem 0rem;
+  font-family: var(--fira-sans);
+  font-size: var(--xl);
+  font-weight: var(--semibold);
+`;
+export const CountButtonIncrease = styled(StyledButton)`
+  border-left: 1px solid var(--pink);
+  padding: 0.5rem 0rem;
+  font-family: var(--fira-sans);
+  font-size: var(--xl);
+  font-weight: var(--semibold);
 `;
 
 export const FancyButton = styled(StyledButton)`
-  background-image: linear-gradient(to right, #f6d365 0%, #fda085 100%);
+  background-image: linear-gradient(to right,rgb(98, 85, 43) 0%, #fda085 100%);
   border none
 `;
 

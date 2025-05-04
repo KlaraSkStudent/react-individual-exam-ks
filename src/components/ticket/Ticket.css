@@ -1,0 +1,74 @@
+.ticket {
+  text-align: left;
+  background-color: var(--white);
+  margin: 0rem 2rem;
+  border-radius: 3px;
+  padding: 0.5rem 0rem 1rem 0rem;
+  width: 300px;
+  box-shadow: 0 0 32px rgba(0, 0, 0, 0.34);
+}
+
+.ticket__where-div {
+  background-color: var(--grey-opacity-03);
+  padding-top: 0.25rem;
+}
+
+.ticket__when-div {
+  background-color: var(--grey-opacity-06);
+  padding-top: 0.25rem;
+}
+
+.ticket__when-div-date {
+  flex: 1;
+}
+.ticket__when-div-from {
+  flex: 1;
+  padding-left: 0.25rem;
+}
+
+.ticket__when-div-to {
+  flex: 1;
+  padding-left: 0.25rem;
+}
+
+.ticket__artist {
+  padding: 1rem 0rem 1.25rem 0rem;
+}
+
+.ticket__about {
+  padding: 0.5rem 0rem;
+}
+
+.ticket__seat-div {
+  padding: 0.5rem 0rem;
+
+  background-color: var(--grey-opacity-09);
+}
+
+.ticket__seat-title {
+  padding: 0.5rem 0rem;
+}
+
+.ticket__seat {
+}
+
+.ticket__border-left {
+  border-left: var(--border--grey-dotted);
+}
+
+.ticket__border-top {
+  border-top: var(--border--grey-dotted);
+}
+
+.ticket__padding-left {
+  padding-left: 0.75rem;
+}
+
+.ticket__barcode {
+  align-self: center;
+}
+
+.ticket__uuid {
+  align-self: center;
+  letter-spacing: 0.2rem;
+}

@@ -1,0 +1,11 @@
+.tickets-page {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  z-index: 0;
+  margin-bottom: 8rem;
+}
+
+.tickets-page__title {
+  margin-bottom: 1rem;
+}

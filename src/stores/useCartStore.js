@@ -4,6 +4,7 @@ import convertUuidTo5 from "../utils/convertUuidTo5";
 
 const useCartStore = create((set) => ({
   cart: [],
+  count: 0,
 
   // * Om eventet inte finns i cart läggs objektet till. Samtidigt skapas quantity och ItemPriceTotal och läggs till som nycklar i objektet. För att hålla ordning på reserverade biljetter skapas en array med tickets. Varje ticket får en sektion, ett uuid genom en utilsfunktion och en sittplats. Biljett nr 1 i varje event får sittplats 1. När en andra biljett läggs till i varukorgen kollar vi efter sista indexets värde m.h.a. at(-1) och lägger på 1. Då får biljett 2 sittplats 2 osv.
 
@@ -12,6 +13,8 @@ const useCartStore = create((set) => ({
       const existingItem = state.cart.find((cartItem) => cartItem.id === item.id);
       if (existingItem) {
         return {
+          count: state.count + 1,
+
           cart: state.cart.map((cartItem) =>
             cartItem.id === item.id
               ? {
@@ -25,13 +28,14 @@ const useCartStore = create((set) => ({
         };
       }
       return {
+        count: state.count + 1,
         cart: [
           ...state.cart,
           {
             ...item,
             quantity: 1,
             itemPriceTotal: item.price * 1,
-            tickets: [{ uuid: convertUuidTo5(), section: "A", seat: 1 }],
+            tickets: [{ uuid: convertUuidTo5(), section: "A", seat: 1, info: "bring umbrella" }],
           },
         ],
       };
@@ -43,6 +47,7 @@ const useCartStore = create((set) => ({
       const existingItem = state.cart.find((cartItem) => cartItem.id === event.id);
       if (existingItem && existingItem.quantity > 1) {
         return {
+          count: state.count - 1,
           cart: state.cart.map((cartItem) =>
             cartItem.id === event.id
               ? {
@@ -55,11 +60,11 @@ const useCartStore = create((set) => ({
           ),
         };
       }
-      return { cart: state.cart.filter((item) => item.id !== event.id) };
+      return { count: 0, cart: state.cart.filter((item) => item.id !== event.id) };
     });
   },
 
-  deleteCart: () => set({ cart: [] }),
+  deleteCart: () => set({ cart: [], count: 0 }),
 }));
 
 export default useCartStore;
