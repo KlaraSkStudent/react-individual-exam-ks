@@ -3,16 +3,21 @@
   cursor: pointer;
   background-color: var(--white-opacity-10);
   border-radius: 3px;
+  width: 100%;
 }
 
-.form__label {
-  border: none;
-
-  padding: 0.5rem 0rem;
+/* * https://www.scottohara.me/blog/2017/04/14/inclusively-hidden.html */
+.sr-only:not(:focus):not(:active) {
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
 }
 
 .form__input {
-  /* opacity: 0; */
   border: none;
   color: var(--white);
   background: none;
@@ -26,6 +31,38 @@
 .form:focus {
 }
 
-.form__search {
+.form__icon {
   margin: 0.5rem 0.75rem;
+}
+
+.form__search-list {
+  position: absolute;
+  background-color: var(--grey);
+
+  margin-top: 2.75rem;
+  list-style-type: none;
+  border-radius: 3px;
+  width: 340px;
+
+  gap: 1rem;
+  z-index: 1;
+  text-align: left;
+}
+
+.form__list-item {
+  padding: 1rem;
+}
+
+.form__list-link {
+  text-decoration: none;
+
+  color: var(--purple);
+}
+.form__list-link:focus {
+  outline: none;
+  border-bottom: 2px solid var(--purple);
+}
+
+.form__list-link:hover {
+  text-decoration: underline;
 }

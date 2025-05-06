@@ -8,7 +8,7 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  outline: 1px solid salmon;
+  /* outline: 1px solid salmon; */
 }
 
 :root {
@@ -21,6 +21,7 @@
   --white-opacity-30: rgba(250, 250, 250, 0.3);
   --white-opacity-10: rgba(250, 250, 250, 0.1);
   --white-opacity-70: rgba(250, 250, 250, 0.7);
+  --grey: #d8d8d8;
   --grey-opacity-80: rgba(0, 0, 0, 0.8);
   --grey-opacity-70: rgba(0, 0, 0, 0.7);
   --grey-opacity-60: rgba(0, 0, 0, 0.6);
@@ -34,19 +35,6 @@
   --border--grey-dotted: dotted 2px var(--grey-opacity-40);
 
   /* ===== Fonts ===== */
-  --fira-sans-lg-bold: 2rem "Fira Sans", sans-serif;
-  --fira-sans-sm-bold: 700 0.625rem "Fira Sans", sans-serif;
-  --fira-sans-1-375rem-semibold: 600 1.375rem "Fira Sans", sans-serif;
-  --fira-sans-md-semibold: 600 18px "Fira Sans", sans-serif;
-  --fira-sans-1-75rem-reg: 400 1.75rem "Fira Sans", sans-serif;
-  --fira-sans-s-reg: 400 1rem "Fira Sans", sans-serif;
-  --fira-sans-0-875rem-reg: 350 0.875rem "Fira Sans", sans-serif;
-  --fira-sans-md-reg-italic: italic 400 1.2rem "Fira Sans", sans-serif;
-  --fira-sans-1rem-reg-italic: italic 400 1rem "Fira Sans", sans-serif;
-  --sansita-2-2rem-reg: 400 1.5rem "Sansita One", sans-serif;
-  --sansita-2rem-reg: 400 2rem "Sansita One", sans-serif;
-  --sansita-1-5rem-reg: 400 1.5rem "Sansita One", sans-serif;
-
   --fira-sans: "Fira Sans", sans-serif;
   --sansita: "Sansita One", sans-serif;
 
@@ -144,24 +132,20 @@
   text-align: center;
   background-color: var(--purple);
   min-height: calc(100vh - 56px);
-  /* height: 100vh; */
 }
 
 .page {
   min-height: calc(100vh - 56px);
-
-  /* min-height: 100vh; */
-  /* text-align: center; */
 }
 
 .page__section {
   height: 100%;
   margin: 0rem auto 8rem auto;
+  width: 100%;
+  padding: 0rem 2.5rem;
 }
 
 .page__section--100vh {
-  /* height: calc(100vh - 56px); */
-  /* height: 100vh; */
   margin: auto;
   padding-bottom: 5rem;
 }

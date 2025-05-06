@@ -21,7 +21,7 @@ function EventsPage() {
     <>
       <Header title={"Events"} />
       <section className="page__section">
-        <SearchForm />
+        <SearchForm events={events} />
         {events && <List events={events}></List>}
         <TurquoiseButton onClick={() => navigate("/orders")}>Till varukorgen</TurquoiseButton>
       </section>

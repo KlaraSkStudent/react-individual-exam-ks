@@ -35,6 +35,9 @@ function SingleEventsPage() {
 
       {activeEvent && <TicketCounter isSingleEventPage={true} event={activeEvent} />}
       <TurquoiseButton onClick={() => navigate("/orders")}>Till varukorgen</TurquoiseButton>
+      <TurquoiseButton variant="outline" onClick={() => navigate("/events")}>
+        Hitta fler events
+      </TurquoiseButton>
     </section>
   );
 }
