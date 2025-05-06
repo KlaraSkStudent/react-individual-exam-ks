@@ -23,7 +23,7 @@ function EventsPage() {
       <section className="page__section">
         <SearchForm />
         {events && <List events={events}></List>}
-        <TurquoiseButton onClick={() => navigate("/orders")}>Till varukorgen styled btn</TurquoiseButton>
+        <TurquoiseButton onClick={() => navigate("/orders")}>Till varukorgen</TurquoiseButton>
       </section>
     </>
   );

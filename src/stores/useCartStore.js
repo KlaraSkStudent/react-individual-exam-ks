@@ -1,6 +1,9 @@
 import { create } from "zustand";
-
 import convertUuidTo5 from "../utils/convertUuidTo5";
+import generateSection from "../utils/generateSection";
+import generateSeat from "../utils/generateSeat";
+import getTimeStamp from "../utils/getTimeStamp";
+import getOrderNumber from "../utils/getOrderNumber";
 
 const useCartStore = create((set) => ({
   cart: [],
@@ -11,6 +14,7 @@ const useCartStore = create((set) => ({
   increase: (item) => {
     set((state) => {
       const existingItem = state.cart.find((cartItem) => cartItem.id === item.id);
+
       if (existingItem) {
         return {
           count: state.count + 1,
@@ -21,7 +25,15 @@ const useCartStore = create((set) => ({
                   ...cartItem,
                   quantity: cartItem.quantity + 1,
                   itemPriceTotal: cartItem.price * (cartItem.quantity + 1),
-                  tickets: [...cartItem.tickets, { uuid: convertUuidTo5(), section: "A", seat: cartItem.tickets.at(-1).seat + 1 }],
+                  tickets: [
+                    ...cartItem.tickets,
+                    {
+                      uuid: convertUuidTo5(),
+                      section: cartItem.tickets.at(-1).section,
+                      seat: cartItem.tickets.at(-1).seat + 1,
+                      info: "bring umbrella",
+                    },
+                  ],
                 }
               : cartItem
           ),
@@ -35,7 +47,9 @@ const useCartStore = create((set) => ({
             ...item,
             quantity: 1,
             itemPriceTotal: item.price * 1,
-            tickets: [{ uuid: convertUuidTo5(), section: "A", seat: 1, info: "bring umbrella" }],
+            orderTimeStamp: getTimeStamp().date,
+            orderId: getOrderNumber(),
+            tickets: [{ uuid: convertUuidTo5(), section: generateSection(), seat: generateSeat(), info: "bring umbrella" }],
           },
         ],
       };
