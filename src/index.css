@@ -8,7 +8,7 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  /* outline: 1px solid salmon; */
+  outline: 1px solid salmon;
 }
 
 :root {
@@ -138,16 +138,20 @@
 
 /* ===== General ===== */
 .app {
-  /* height: 100vh; */
   max-width: 500px;
   width: 100%;
   margin: 0 auto;
+  text-align: center;
+  background-color: var(--purple);
+  min-height: calc(100vh - 56px);
+  /* height: 100vh; */
 }
 
 .page {
-  background-color: var(--purple);
   min-height: calc(100vh - 56px);
-  text-align: center;
+
+  /* min-height: 100vh; */
+  /* text-align: center; */
 }
 
 .page__section {
@@ -156,7 +160,10 @@
 }
 
 .page__section--100vh {
-  height: 100vh;
+  /* height: calc(100vh - 56px); */
+  /* height: 100vh; */
+  margin: auto;
+  padding-bottom: 5rem;
 }
 
 .page--gradient {

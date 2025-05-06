@@ -27,13 +27,12 @@ function Navigation() {
   };
 
   useEffect(() => {
-    console.log(`Nuvarande location: ${location.pathname}`);
+    // console.log(`Nuvarande location: ${location.pathname}`);
   }, [location]);
 
   return (
     <nav className="navigation">
       <ThemeProvider theme={theme}>
-        {" "}
         <BottomNavigation
           showLabels
           value={value}

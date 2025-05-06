@@ -8,17 +8,52 @@ import { EffectCards } from "swiper/modules";
 import "swiper/css/effect-cards";
 
 import "./TicketsPage.css";
+import { useEffect, useState } from "react";
+import Fab from "@mui/material/Fab";
+import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward";
+import { Box } from "@mui/material";
 
 function TicketsPage() {
   const { bookedTickets } = useBookedTicketsStore();
 
+  const [isMoreThanThreeEvents, setIsMoreThenThreeEvents] = useState(false);
+
+  useEffect(() => {
+    if (bookedTickets.length > 2) {
+      setIsMoreThenThreeEvents(true);
+    } else {
+      setIsMoreThenThreeEvents(false);
+    }
+  }, [bookedTickets]);
+
+  console.log(isMoreThanThreeEvents);
+
+  const handleClick = () => {
+    window.scrollBy({
+      top: 250,
+      behavior: "smooth",
+    });
+    console.log(window.scrollY);
+  };
+
+  // * Komponenten Box från MUI används för att wrappa ett element som man vill styla fritt. I det här fallet används Box för att kunna sätta position fixed på scrollknappen.
   return (
-    <section className=" tickets-page flex flex--column">
+    <section className="page-section tickets-page flex flex--column">
+      {isMoreThanThreeEvents && (
+        <Box className="tickets-page__scrollbtn">
+          <Fab size="small" aria-label="Scroll down" onClick={handleClick}>
+            <ArrowDownwardIcon />
+          </Fab>
+        </Box>
+      )}
       {bookedTickets &&
         bookedTickets.map((event) => (
-          <ul key={event.id}>
-            <h2 className="subtitle-3 font-white tickets-page__title">{event.name}</h2>
-            <Swiper effect={"cards"} modules={[EffectCards]} grabCursor="true" slidesPerView={1.55}>
+          <ul key={event.orderId}>
+            <h2 className="subtitle-4 font-white tickets-page__title">
+              Orderdatum: {event.orderTimeStamp} Bokningsnummer: {event.orderId}
+            </h2>
+
+            <Swiper effect={"cards"} modules={[EffectCards]} grabCursor="true" className="tickets-page__swiper">
               {event.tickets.map((ticket) => (
                 <SwiperSlide key={ticket.uuid}>
                   <Ticket ticket={ticket} event={event} eventLocation={event.where} eventTime={event.when} />
