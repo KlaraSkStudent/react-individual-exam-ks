@@ -91,6 +91,7 @@
 .text-body {
   font-family: var(--fira-sans);
   font-size: var(--base);
+  line-height: 1.5rem;
 }
 
 .font-pink {
@@ -146,7 +147,11 @@
 }
 
 .page__section--100vh {
+  height: 100vh;
   margin: auto;
+}
+
+.page__section--padding-bottom {
   padding-bottom: 5rem;
 }
 

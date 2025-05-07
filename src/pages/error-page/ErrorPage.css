@@ -1,0 +1,15 @@
+.error-page {
+  padding-top: 4rem;
+}
+
+.error-page__text {
+  padding: 0.5rem 0 1rem 0;
+}
+
+.error-page__link {
+  text-decoration: none;
+}
+
+.error-page__img {
+  max-width: 350px;
+}

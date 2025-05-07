@@ -3,7 +3,7 @@ import "./HomePage.css";
 
 function HomePage() {
   return (
-    <section className="page__section page__section--100vh logo grid grid--center">
+    <section className="page__section page__section--100vh page__section--padding-bottom logo grid grid--center">
       <div className="logo__container">
         <motion.img
           className="logo__animated logo__cross-1"
@@ -16,7 +16,7 @@ function HomePage() {
           className="logo__animated  logo__cross-2"
           initial={{ opacity: 0, scale: 0 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ ease: "easeInOut", duration: 2, repeat: Infinity }}
+          transition={{ ease: "easeInOut", duration: 4, repeat: Infinity }}
           src="./src/assets/cross.svg"
         />
         <motion.img
@@ -30,7 +30,7 @@ function HomePage() {
           className="logo__animated logo__triangle"
           initial={{ opacity: 0, scale: 0 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ ease: "easeInOut", duration: 2, repeat: Infinity, delay: 2 }}
+          transition={{ ease: "easeInOut", duration: 2, repeat: Infinity, delay: 0 }}
           src="./src/assets/triangle.svg"
         />
 
@@ -38,7 +38,7 @@ function HomePage() {
           className="logo__animated logo__circle"
           initial={{ opacity: 0, scale: 0 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ ease: "easeInOut", duration: 2, repeat: Infinity, delay: 3 }}
+          transition={{ ease: "easeInOut", duration: 2, repeat: Infinity, delay: 0.5 }}
           src="./src/assets/circle.svg"
         />
 
