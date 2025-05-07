@@ -49,9 +49,6 @@
   padding: 0.5rem 0rem;
 }
 
-.ticket__seat {
-}
-
 .ticket__border-left {
   border-left: var(--border--grey-dotted);
 }
