@@ -35,31 +35,34 @@ function TicketsPage() {
 
   // * Komponenten Box från MUI används för att wrappa ett element som man vill styla fritt. I det här fallet används Box för att kunna sätta position fixed på scrollknappen.
   return (
-    <section className="page-section tickets-page flex flex--column">
-      {isMoreThanThreeEvents && (
-        <Box className="tickets-page__scrollbtn">
-          <Fab size="small" aria-label="Scroll down" onClick={handleClick}>
-            <ArrowDownwardIcon />
-          </Fab>
-        </Box>
-      )}
-      {bookedTickets &&
-        bookedTickets.map((event) => (
-          <ul key={event.orderId}>
-            <h2 className="subtitle-4 font-white tickets-page__title">
-              Orderdatum: {event.orderTimeStamp} Bokningsnummer: {event.orderId}
-            </h2>
+    <>
+      <h1 className="sr-only">Where Is's @</h1>
+      <section className="page-section tickets-page flex flex--column">
+        {isMoreThanThreeEvents && (
+          <Box className="tickets-page__scrollbtn">
+            <Fab size="small" aria-label="Scroll down" onClick={handleClick}>
+              <ArrowDownwardIcon />
+            </Fab>
+          </Box>
+        )}
+        {bookedTickets &&
+          bookedTickets.map((event) => (
+            <ul key={event.orderId}>
+              <h2 className="subtitle-4 font-white tickets-page__title">
+                Orderdatum: {event.orderTimeStamp} Bokningsnummer: {event.orderId}
+              </h2>
 
-            <Swiper effect={"cards"} modules={[EffectCards]} grabCursor="true" className="tickets-page__swiper">
-              {event.tickets.map((ticket) => (
-                <SwiperSlide key={ticket.uuid}>
-                  <Ticket ticket={ticket} event={event} eventLocation={event.where} eventTime={event.when} />
-                </SwiperSlide>
-              ))}
-            </Swiper>
-          </ul>
-        ))}
-    </section>
+              <Swiper effect={"cards"} modules={[EffectCards]} grabCursor="true" className="tickets-page__swiper">
+                {event.tickets.map((ticket) => (
+                  <SwiperSlide key={ticket.uuid}>
+                    <Ticket ticket={ticket} event={event} eventLocation={event.where} eventTime={event.when} />
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+            </ul>
+          ))}
+      </section>
+    </>
   );
 }
 

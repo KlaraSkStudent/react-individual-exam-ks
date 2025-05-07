@@ -4,17 +4,7 @@
   background-color: var(--white-opacity-10);
   border-radius: 3px;
   width: 100%;
-}
-
-/* * https://www.scottohara.me/blog/2017/04/14/inclusively-hidden.html */
-.sr-only:not(:focus):not(:active) {
-  clip: rect(0 0 0 0);
-  clip-path: inset(50%);
-  height: 1px;
-  overflow: hidden;
-  position: absolute;
-  white-space: nowrap;
-  width: 1px;
+  position: relative;
 }
 
 .form__input {
@@ -37,14 +27,13 @@
 
 .form__search-list {
   position: absolute;
+  width: 100%;
   background-color: var(--grey);
 
   margin-top: 2.75rem;
   list-style-type: none;
   border-radius: 3px;
-  width: 340px;
 
-  gap: 1rem;
   z-index: 1;
   text-align: left;
 }

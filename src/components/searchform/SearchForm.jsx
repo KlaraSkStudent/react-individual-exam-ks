@@ -15,12 +15,19 @@ function SearchForm({ events }) {
     setInputValue(e.target.value);
   };
 
-  // * Sökningen startar efter att användaren skrivit in en bokstav. Både sökinmatning och namnen från events formateras om till gemener. På så vis spelar det ingen roll om användaren skriver "Klubb" eller "klubb", Klubb Untz hittas ändå.
+  // * Sökningen startar efter att användaren skrivit in en bokstav. Om det blir minst en träff visas listan, annars visas ett meddelande om 0 träffar. Både sökinmatning och namnen från events formateras om till gemener. På så vis spelar det ingen roll om användaren skriver "Klubb" eller "klubb", Klubb Untz hittas ändå.
 
   useEffect(() => {
     const results = events.filter((obj) => inputValue.length >= 1 && obj.name.toLowerCase().includes(inputValue.toLowerCase()));
-    setSearchResults(results);
-    results.length > 0 && setIsVisible(true);
+    setIsVisible(true);
+    const noResultsMsg = [
+      {
+        id: "no-results-msg-id",
+        name: "Inga träffar.",
+      },
+    ];
+
+    results.length === 0 ? setSearchResults(noResultsMsg) : setSearchResults(results);
     inputValue.length < 1 && setIsVisible(false);
   }, [inputValue]);
 
@@ -33,7 +40,7 @@ function SearchForm({ events }) {
 
   return (
     <form onSubmit={handleSubmit} className="form flex " autoComplete="off">
-      <SubmitButton>
+      <SubmitButton aria-label="Search">
         <Search className="form__icon" />
       </SubmitButton>
       <label htmlFor="searchinput" className="sr-only">

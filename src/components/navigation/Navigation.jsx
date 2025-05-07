@@ -19,7 +19,7 @@ function Navigation() {
   const location = useLocation();
 
   const theme = createTheme({
-    palette: { primary: { main: "#f56b9a" }, secondary: { main: "#231f42" } },
+    palette: { primary: { main: "#37aeab" }, secondary: { main: "#f56b9a" } },
   });
 
   // * När användaren klickar i navbaren byts det aktiva menyelementet mha handleChange och setValue. Value styr vilket av menyalternativen som ska få markeras som aktivt..
