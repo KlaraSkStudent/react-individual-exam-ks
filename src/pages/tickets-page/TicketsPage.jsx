@@ -26,14 +26,11 @@ function TicketsPage() {
     }
   }, [bookedTickets]);
 
-  console.log(isMoreThanThreeEvents);
-
   const handleClick = () => {
     window.scrollBy({
       top: 250,
       behavior: "smooth",
     });
-    console.log(window.scrollY);
   };
 
   // * Komponenten Box från MUI används för att wrappa ett element som man vill styla fritt. I det här fallet används Box för att kunna sätta position fixed på scrollknappen.
