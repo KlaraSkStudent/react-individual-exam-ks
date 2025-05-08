@@ -9,17 +9,6 @@
   margin: 1rem 0rem;
 }
 
-.tickets-page__scrollbtn {
-  position: fixed;
-  left: 90%;
-  bottom: 10%;
-  z-index: 1;
-
-  transform: translateX(-50%);
-}
-
-/* Medveten om att !important ska användas med försiktighet. I det här fallet används det för att swipern ska hamna bakom scrollpilen som dyker upp om det finns fler än två ordrar på biljettsidan. Det verkar funka utan att ställa till med något just nu i alla fall. */
 .tickets-page__swiper {
   max-width: 55%;
-  z-index: 0 !important;
 }

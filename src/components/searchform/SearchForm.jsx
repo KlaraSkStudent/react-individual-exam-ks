@@ -48,7 +48,7 @@ function SearchForm({ events }) {
       </label>
       <input className="form__input" id="searchinput" type="text" name="searchinput" onChange={handleSearchInput} value={inputValue} />
 
-      <AnimatePresence initial={false}>
+      <AnimatePresence>
         {isVisible && (
           <motion.ul
             initial={{ opacity: 0, scale: 0 }}

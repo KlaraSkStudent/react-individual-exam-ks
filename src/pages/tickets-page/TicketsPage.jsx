@@ -11,7 +11,6 @@ import "./TicketsPage.css";
 import { useEffect, useState } from "react";
 import Fab from "@mui/material/Fab";
 import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward";
-import { Box } from "@mui/material";
 
 function TicketsPage() {
   const { bookedTickets } = useBookedTicketsStore();
@@ -33,17 +32,19 @@ function TicketsPage() {
     });
   };
 
-  // * Komponenten Box från MUI används för att wrappa ett element som man vill styla fritt. I det här fallet används Box för att kunna sätta position fixed på scrollknappen.
   return (
     <>
       <h1 className="sr-only">Where Is's @</h1>
       <section className="page-section tickets-page flex flex--column">
         {isMoreThanThreeEvents && (
-          <Box className="tickets-page__scrollbtn">
-            <Fab size="small" aria-label="Scroll down" onClick={handleClick}>
-              <ArrowDownwardIcon />
-            </Fab>
-          </Box>
+          <Fab
+            size="small"
+            aria-label="Scroll down"
+            onClick={handleClick}
+            sx={{ position: "fixed", left: "90%", bottom: "10%", zIndex: 1, transform: "translateX(-50%)" }}
+          >
+            <ArrowDownwardIcon />
+          </Fab>
         )}
         {bookedTickets &&
           bookedTickets.map((event) => (

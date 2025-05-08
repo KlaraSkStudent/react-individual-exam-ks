@@ -1,8 +1,6 @@
 # Val av bibliotek
 
-Utöver detta så beskriver du i din README.md-fil, hur dessa hookar/bibliotek fungerar, samt varför du tycker att de passar just din applikation.
-
-Inom projektet har följande bibliotek använts: Google Materials, Uuid, Motion, Swiper och React-barcode. Nedan följer en redogörelse för urval och för den grundläggande funktionaliteten.
+Inom projektet har följande bibliotek använts: Google Materials, Uuid, Motion, Swiper och React-barcode. Nedan följer en redogörelse för urval och för grundläggande funktionalitet.
 
 ## UUID
 
@@ -18,14 +16,38 @@ Biblioteket används alltså i komponenten Ticket. Där skapas en <Barcode /> so
 
 ## Swiper
 
-Swiper är ett bibliotek som ger möjlighet till att med hjälp av touch byta mellan olika vyer. Biblioteket är byggt för att fungera med moderna webbläsare och fungerar, enligt caniuse.com, sämre i till exempel Internet Explorer och liknande . För det här projektet fanns inget krav om ett brett stöd för samtliga webbläsare. Det är dessutom ett bibliotek med många olika funktioner utan alltför svår dokumentation. Under gruppprojektet använde vår grupp Swiper, men i det projektet jobbade jag främst med andra delar än videon. Därför blev det här projektet ett bra tillfälle att få testa hur biblioteket fungerade och vilka olika tillägg som finns.
+Swiper är ett bibliotek som ger möjlighet till att med hjälp av touch växla mellan olika vyer. Biblioteket är byggt för att fungera med moderna webbläsare och fungerar, enligt caniuse.com, sämre i till exempel Internet Explorer och liknande . För det här projektet fanns inget krav om ett brett stöd för samtliga webbläsare. Det är dessutom ett bibliotek med många olika funktioner utan alltför svår dokumentation. Under gruppprojektet använde vi Swiper, men i det projektet jobbade jag främst med andra delar än videon. Därför blev det här projektet ett bra tillfälle att få testa hur biblioteket fungerade och vilka olika tillägg som finns.
 
-Till en början testade jag att använda Swiper för navigationen, men jag hade svårt att få det att fungera tillsammans med routingen. Under introduktionen till uppgiften fick vi tips om att den svåraste delen kunde bli att arbeta med stores och att få till order och tickets med sittplatser i rätt följd osv. Därför valde jag tidigt under arbetets gång att göra en enklare lösning kring navigationen och istället fokusera på flödet från order till färdig biljett. När köpflödet väl var på plats och navigationen hade en annan lösning (återkommer till den längre ned) fanns tid över för att implementera Swiper på TicketsPage. Figmaskissen antydde dessutom att biljetterna skulle kunna swipas, även om det var godkänt att lägga biljetterna en efter en istället.
+Till en början testade jag att använda Swiper för navigationen, men jag hade svårt att få det att fungera tillsammans med routingen. Under introduktionen till uppgiften fick vi tips om att den svåraste delen kunde bli att arbeta med stores och att få till order och tickets med sittplatser i rätt följd. Därför valde jag tidigt under arbetets gång att göra en enklare lösning kring navigationen och istället fokusera på flödet från order till färdig biljett. När köpflödet väl var på plats och navigationen hade en annan lösning (återkommer till den längre ned) fanns tid över för att implementera Swiper på TicketsPage. Figmaskissen antydde dessutom att biljetterna skulle kunna swipas, även om det var godkänt att lägga biljetterna en efter en istället.
 
 ### Såhär fungerar Swiper på TicketsPage:
 
 Från useTicketsStore kommer en array av objekt. Varje objekt är ett event som i sin tur kan bestå av en eller flera biljetter. För varje event skapas en lista som innehåller en rubrik med orderdatum och bokningsnummer samt en Swiper. Swipern är själva behållaren för alla vyer som ska kunna swipas, alltså alla swiperSlides.
 
-Själva Swipern kan ges olika inställningar. Till exempel finns möjlighet att lägga till visualisering för vilken sida användaren befinner sig på med hjälp av Pagination. Navigation kan användas för att lägga till pilar etc. Dessa funktioner kallas moduler. I det här projektet har modulen EffectCards använts ihop med effekten cards som gör att vyerna staplas ovanpå varandra i en trave. grabCursor="true" gör att muspekaren blir till en hand när användaren hovrar över Swipern.
+Själva Swipern kan ges olika inställningar. Till exempel finns möjlighet att lägga till visualisering för vilken sida användaren befinner sig på med hjälp av Pagination. Navigation kan användas för att lägga till pilar etc. Dessa funktioner kallas moduler. I det här projektet har modulen EffectCards använts ihop med effekten cards som gör att vyerna staplas ovanpå varandra i en trave. grabCursor="true" gör att muspekaren omvandlas till en hand när användaren hovrar över Swipern.
 
 Swipern består sedan av en swiperSlide för varje biljett i eventet. Eftersom cards-modulen kom med snygga defaultinställningar har jag inte behövt göra några ändringar. Möjlighet finns annars att till exempel justera mellanrum mellan swiperSlides, ställa in storlekar osv. I det här projektet har jag endast lagt till en key för varje swiperSlide, eftersom de representerar listinnehåll.
+
+## Material UI
+
+Material UI (MUI) är en stor samling av UI-komponenter, med allt från toggle-knappar till formulär. Jag har endast utforskat en bråkdel av innehållet, men upplever att det finns många komponenter som är enkla att implementera och att de smälter in snyggt i befintlig design. Eftersom komponenterna innehåller viss animering levandegörs innehållet på ett proffsigt sätt.
+
+Som nämnts ovan valde jag att implementera en annan lösning för navigationen än en Swiper. Valet föll på en BottomNavigation från MUI. BottomNavigation rekommenderas för tre till fem menyalternativ, vilket passade för projektet. Figmaskissen innehöll tre menyval att swipa mellan. Jag valde att lägga till biljettsidan i menyn för att användaren snabbt ska kunna komma åt aktuella biljetter.
+
+Liksom för Swipern är BottomNavigation själva behållaren. Varje menyval representeras sedan av en BottomNavigationAction. För att justera färgerna till projektets färgskala omsluts BottomNavigation av en ThemeProvider som sätter en egen färgpalett på menyn. Css:en kan även regleras genom egenskapen sx, vilket inom projektet har använts för att styra typsnittet.
+
+När användaren växlar url markeras det kopplade menyvalet med den sekundära färgen. Detta styrs av statevariabeln value som uppdateras i funktionen handleChange. Det första menyvalet har 0, det andra 1 osv. Själva växlingen sker med hjälp av en useNavigate-hook.
+
+Inuti menyn används även en annan MUI-komponent, kallad Badge. Den används för att visa antal produkter i varukorgen samt för att visa att det finns färdiga biljetter. En Badge döljs automatiskt när dess värde är noll, vilket gör den passande för aviseringar. Den placeras ihop med dess barn, i det här fallet varukorgen och biljettikonen. Innehållet styrs av badgeContent.
+
+MUI kan även användas för grundläggande funktioner, som till exempel att importera ikoner från Googles bibliotek. När MUI redan var installerat i och med navigationen var det smidigt att fortsätta använda för att lägga till ikoner. Som till exempel förstoringsglaset i sökrutan eller papperskorgen i TicketsCounter.
+
+Komponenten Skeleton används på EventsPage och SingleEventsPage. Det är en placeholderkomponent som signalerar till användaren att innehållet laddas. För att kunna testa hur den fungerar har jag lagt in en timer i hooken useFetch. Jag lät timern ligga kvar för att det ska synas hur den fungerar. Om appen skulle använts "på riktigt" hade jag tagit bort timern.
+
+Ett Skeleton kan användas separat eller grupperat med hjälp av en Stack. Varje Skeleton kan stylas för att visualisera vilken typ av innehåll som kommer att dyka upp på sidan. I dokumentationen för MUI står det att Skeletons ger användaren känslan av att saker håller på att hända och minskar frustration över laddtider. De länkar till en intressant artikel om hur spinners och liknande klassiska laddvisualiseringar kan ge ökad irritation. Det kan bli som att titta på en klocka som tickar, där tiden tycks gå långsammare. Därför tyckte jag att den här lösningen lät intressant att testa istället. Nu behövs den egentligen inte eftersom det går så snabbt att ladda API:t, men det var kul att testa.
+
+## Motion
+
+Biblioteket Motion levererar animationer av olika slag. I det här projektet används Motion på startsidan samt i sökfältet. En Motion kan slås ihop med en vanlig html-tagg, som till exempel på startsidan där motion läggs på img-taggar som är delar av logotypen. Varje logo-del animeras sedan med egenskapen animate. Initial lägger till ett utgångsläge för animationen. På startsidan innebär det att bilden går från genomskinlig och storlek 0 till att växa fram. Hur de växer styrs av inställningarna i transition. Till exempel att de ska loopa och hur länge varje loop ska pågå. För att ge mer liv åt animation har vissa delar fått en fördröjning, vilket gör att animationen ser mer slumpartad ut.
+
+I SearchForm kompletteras motion med AnimatePresence. AnimatePresence håller koll på när dess barn tas bort. Genom att omge innehåll med AnimatePresence kan egenskapen exit användas. Innan barnet tas bort körs animationen. Statevariabeln isVisible blir som en av- och påknapp för att hålla koll på när listan med sökresultat ska visas. För att AnimatePresence ska fungera behövs en key. Med hjälp av key:n håller AnimatePresence koll på och om just det elementet finns med i Reacts komponentträd just nu.

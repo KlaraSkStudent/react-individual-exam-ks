@@ -3,7 +3,6 @@ import { CountButtonDecrease, CountButtonIncrease, DeleteButton } from "../../co
 import EventInfo from "../event-info/EventInfo";
 import useCartStore from "../../stores/useCartStore";
 import "./TicketCounter.css";
-import { Badge } from "@mui/material";
 import { Delete } from "@mui/icons-material";
 
 function TicketCounter({ isSingleEventPage, event }) {

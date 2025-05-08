@@ -6,7 +6,6 @@ import { TurquoiseButton } from "../../components-styled/buttons/Button.styles";
 import { useNavigate } from "react-router-dom";
 import useBookedTicketsStore from "../../stores/useBookedTicketsStore";
 import ErrorMsg from "../../components/error-msg/ErrorMsg";
-import "./OrderPage.css";
 
 function OrderPage() {
   const { cart, deleteCart } = useCartStore();

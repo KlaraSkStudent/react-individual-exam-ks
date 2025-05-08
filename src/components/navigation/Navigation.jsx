@@ -23,7 +23,7 @@ function Navigation() {
   });
 
   // * När användaren klickar i navbaren byts det aktiva menyelementet mha handleChange och setValue. Value styr vilket av menyalternativen som ska få markeras som aktivt..
-  const handleChange = (event, newValue) => {
+  const handleChange = (newValue) => {
     setValue(newValue);
   };
 
