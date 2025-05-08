@@ -6,7 +6,7 @@ export const useFetch = (url) => {
   const [isLoading, setIsLoading] = useState(null);
   const [isError, setIsError] = useState(false);
 
-  //* Timern är bara till för att visa hur det ser ut om eventsPage och singleEventsPage laddar.
+  //* Timern är endast till för att kunna visa hur det ser ut om eventsPage och singleEventsPage laddar.
   useEffect(() => {
     setIsLoading(true);
 

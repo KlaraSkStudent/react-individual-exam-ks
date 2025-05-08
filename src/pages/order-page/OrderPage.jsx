@@ -17,7 +17,7 @@ function OrderPage() {
 
   const currentOrders = () => cart.map((cartItem) => <TicketCounter key={cartItem.id} event={cartItem} />);
 
-  // * När varukorgen är tom slås setIsCart av. När setIsCart är false visas knappen Gå till events istället för gå till varukorg.
+  // * När varukorgen är tom slås setIsCart av. När isCart är false visas ett errorMsg.
   useEffect(() => {
     cart.length === 0 && setIsCart(false);
 

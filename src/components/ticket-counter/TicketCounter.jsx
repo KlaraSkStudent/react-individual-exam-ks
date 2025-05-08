@@ -10,6 +10,7 @@ function TicketCounter({ isSingleEventPage, event }) {
   const [cartItemTotal, setCartItemTotal] = useState(event.price);
   const { cart, increase, decrease, deleteItem } = useCartStore();
 
+  // * Letar upp aktuellt objekt i varukorgen för att kunna visa rätt antal och totalpris.
   useEffect(() => {
     const currentItem = cart.find((obj) => obj.id === event.id);
 

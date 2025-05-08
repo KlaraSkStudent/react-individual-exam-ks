@@ -15,7 +15,7 @@ function SearchForm({ events }) {
     setInputValue(e.target.value);
   };
 
-  // * Sökningen startar efter att användaren skrivit in en bokstav. Om det blir minst en träff visas listan, annars visas ett meddelande om 0 träffar. Både sökinmatning och namnen från events formateras om till gemener. På så vis spelar det ingen roll om användaren skriver "Klubb" eller "klubb", Klubb Untz hittas ändå.
+  // * Sökningen startar efter att användaren skrivit in en bokstav. Om det blir minst en träff visas listan, annars visas ett meddelandet "Inga träffar". Både sökinmatning och namnen från events formateras om till gemener. På så vis spelar det ingen roll om användaren skriver "Klubb" eller "klubb", Klubb Untz hittas ändå.
 
   useEffect(() => {
     const results = events.filter((obj) => inputValue.length >= 1 && obj.name.toLowerCase().includes(inputValue.toLowerCase()));

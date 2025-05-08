@@ -3,10 +3,8 @@ import useBookedTicketsStore from "../../stores/useBookedTicketsStore";
 import "./TicketsPage.css";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
-
 import { EffectCards } from "swiper/modules";
 import "swiper/css/effect-cards";
-
 import "./TicketsPage.css";
 import { useEffect, useState } from "react";
 import Fab from "@mui/material/Fab";
@@ -17,6 +15,7 @@ function TicketsPage() {
 
   const [isMoreThanThreeEvents, setIsMoreThenThreeEvents] = useState(false);
 
+  // * När sidan innehåller fler än 2 ordrar visas en scrollpil.
   useEffect(() => {
     if (bookedTickets.length > 2) {
       setIsMoreThenThreeEvents(true);
@@ -32,6 +31,8 @@ function TicketsPage() {
     });
   };
 
+  // * Den dolda H1:an är till för att hjälpa skärmläsare och därmed öka tillgängligheten.
+  // * Ordernr och orderdatum har lagt till för att kunna skilja mellan olika bokningar till samma event.
   return (
     <>
       <h1 className="sr-only">Where Is's @</h1>
@@ -50,7 +51,7 @@ function TicketsPage() {
           bookedTickets.map((event) => (
             <ul key={event.orderId}>
               <h2 className="subtitle-4 font-white tickets-page__title">
-                Orderdatum: {event.orderTimeStamp} Bokningsnummer: {event.orderId}
+                Orderdatum: {event.orderTimeStamp}, bokningsnummer: {event.orderId}
               </h2>
 
               <Swiper effect={"cards"} modules={[EffectCards]} grabCursor="true" className="tickets-page__swiper">

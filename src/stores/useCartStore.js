@@ -9,7 +9,7 @@ const useCartStore = create((set) => ({
   cart: [],
   count: 0,
 
-  // * Om eventet inte finns i cart läggs objektet till. Samtidigt skapas quantity och ItemPriceTotal och läggs till som nycklar i objektet. För att hålla ordning på reserverade biljetter skapas en array med tickets. Varje ticket får en sektion, ett uuid genom en utilsfunktion och en sittplats. Biljett nr 1 i varje event får sittplats 1. När en andra biljett läggs till i varukorgen kollar vi efter sista indexets värde m.h.a. at(-1) och lägger på 1.
+  // * Om eventet inte finns i cart läggs objektet till. Nyckelvärdena quantity, ItemPriceTotal, orderId och orderTimeStamp läggs till i objektet. För att hålla ordning på reserverade biljetter skapas en array bestående av tickets. Varje ticket får slumpad sektion, sittplats och uuid. När en andra biljett läggs till i varukorgen kollar vi efter sista indexets värde m.h.a. at(-1) och lägger på 1.
 
   increase: (item) => {
     set((state) => {
@@ -55,6 +55,8 @@ const useCartStore = create((set) => ({
     });
   },
 
+  // * Vid tryck på minusknappen minskar antalet varor i varukorgen och objektets quantity med 1. Totalpriset dras ned och biljetten som ligger längst bort i biljettarrayen (alltså senast tillagd) kapas bort.
+
   decrease: (event) => {
     set((state) => {
       const existingItem = state.cart.find((cartItem) => cartItem.id === event.id);
@@ -77,6 +79,8 @@ const useCartStore = create((set) => ({
     });
   },
 
+  // * deleteItem används när användaren trycker på papperskorgen vid ett event på ordersidan. Då minskas först antalet varor i varukorgon med objektets quantity. Sedan tas alla förekomster av objektet bort från varukorgen.
+
   deleteItem: (event) => {
     set((state) => {
       return {
@@ -85,6 +89,8 @@ const useCartStore = create((set) => ({
       };
     });
   },
+
+  // * deleteCart används i funktionen orderTickets när en "köpet" genomförs och ordern placeras i useBookedTickets. Nollställer varukorgen för att göra plats för en ny order.
 
   deleteCart: () => set({ cart: [], count: 0 }),
 }));
