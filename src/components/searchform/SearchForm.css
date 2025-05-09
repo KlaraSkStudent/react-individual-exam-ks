@@ -1,0 +1,54 @@
+.form {
+  margin-bottom: 3rem;
+  cursor: pointer;
+  background-color: var(--white-opacity-10);
+  border-radius: 3px;
+  width: 100%;
+  position: relative;
+}
+
+.form__input {
+  border: none;
+  color: var(--white);
+  background: none;
+  width: 100%;
+}
+
+.form__input:focus {
+  outline: none;
+}
+
+.form__icon {
+  margin: 0.5rem 0.75rem;
+}
+
+.form__search-list {
+  position: absolute;
+  width: 100%;
+  background-color: var(--grey);
+
+  margin-top: 2.75rem;
+  list-style-type: none;
+  border-radius: 3px;
+
+  z-index: 1;
+  text-align: left;
+}
+
+.form__list-item {
+  padding: 1rem;
+}
+
+.form__list-link {
+  text-decoration: none;
+
+  color: var(--purple);
+}
+.form__list-link:focus {
+  outline: none;
+  border-bottom: 2px solid var(--purple);
+}
+
+.form__list-link:hover {
+  text-decoration: underline;
+}

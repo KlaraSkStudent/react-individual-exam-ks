@@ -1,0 +1,32 @@
+.tickets-counter {
+  position: relative;
+}
+
+.tickets-counter__inner-div {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  margin: 0rem auto 2rem auto;
+  max-width: 250px;
+  align-items: center;
+  border-radius: 3px;
+  flex: 1;
+}
+
+.tickets-counter__top {
+  border-bottom: 1px solid var(--pink);
+  padding: 1rem;
+}
+
+.border-pink {
+  border: 1px solid var(--pink);
+}
+
+.border-pink--top-left {
+  border-top: 1px solid var(--pink);
+  border-left: 1px solid var(--pink);
+}
+
+.border-pink--top-right {
+  border-top: 1px solid var(--pink);
+  border-right: 1px solid var(--pink);
+}

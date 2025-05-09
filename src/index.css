@@ -1,0 +1,194 @@
+@import url("https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+@font-face {
+  font-family: "Sansita One";
+  src: url("assets/fonts/SansitaOne.ttf");
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Colors */
+  --purple: #231f42;
+  --pink: #f56b9a;
+  --turquoise: #37aeab;
+  --white: #fafafa;
+  --white-opacity-80: rgba(250, 250, 250, 0.8);
+  --white-opacity-30: rgba(250, 250, 250, 0.3);
+  --white-opacity-10: rgba(250, 250, 250, 0.1);
+  --white-opacity-70: rgba(250, 250, 250, 0.7);
+  --grey: #d8d8d8;
+  --grey-opacity-80: rgba(0, 0, 0, 0.8);
+  --grey-opacity-70: rgba(0, 0, 0, 0.7);
+  --grey-opacity-60: rgba(0, 0, 0, 0.6);
+  --grey-opacity-40: rgba(0, 0, 0, 0.4);
+  --grey-opacity-10: rgba(0, 0, 0, 0.1);
+  --grey-opacity-03: rgba(0, 0, 0, 0.03);
+  --grey-opacity-06: rgba(0, 0, 0, 0.06);
+  --grey-opacity-09: rgba(0, 0, 0, 0.09);
+  --gradient-purple-pink: linear-gradient(to top, #231f42 50%, #f56b9a);
+  --drop-shadow: 1px 1px var(--pink);
+  --border--grey-dotted: dotted 2px var(--grey-opacity-40);
+
+  /* ===== Fonts ===== */
+  --fira-sans: "Fira Sans", sans-serif;
+  --sansita: "Sansita One", sans-serif;
+
+  --2xl: 2.5rem;
+  --xl: 2rem;
+  --lg: 1.5rem;
+  --md: 1.25rem;
+  --base: 1rem;
+  --sm: 0.875rem;
+  --xs: 0.75rem;
+
+  --bold: 700;
+  --semibold: 500;
+  --regular: 400;
+}
+
+/* ===== Fonts ===== */
+.title-1 {
+  font-family: var(--sansita);
+  font-size: var(--2xl);
+}
+.title-2 {
+  font-family: var(--sansita);
+  font-size: var(--xl);
+}
+
+.title-3 {
+  font-family: var(--sansita);
+  font-size: var(--lg);
+}
+
+.subtitle-1 {
+  font-family: var(--fira-sans);
+  font-size: var(--2xl);
+  font-weight: var(--bold);
+}
+.subtitle-2 {
+  font-family: var(--fira-sans);
+  font-size: var(--xl);
+  font-weight: var(--regular);
+}
+.subtitle-3 {
+  font-family: var(--fira-sans);
+  font-size: var(--lg);
+  font-weight: var(--semibold);
+}
+
+.subtitle-4 {
+  font-family: var(--fira-sans);
+  font-size: var(--xs);
+  font-weight: var(--semibold);
+}
+
+.text-body {
+  font-family: var(--fira-sans);
+  font-size: var(--base);
+  line-height: 1.5rem;
+}
+
+.font-pink {
+  color: var(--pink);
+}
+
+.font-white {
+  color: var(--white);
+}
+
+.font-turquoise {
+  color: var(--turquoise);
+}
+
+.font-grey-40-op {
+  color: var(--grey-opacity-40);
+}
+.font-grey-70-op {
+  color: var(--grey-opacity-70);
+}
+
+.font-shadow {
+  text-shadow: var(--drop-shadow);
+}
+
+.font-white-80-op {
+  color: var(--white-opacity-80);
+}
+
+.font-italic {
+  font-style: italic;
+}
+
+/* ===== General ===== */
+.app {
+  max-width: 500px;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  background-color: var(--purple);
+  min-height: calc(100vh - 56px);
+}
+
+.page {
+  min-height: calc(100vh - 56px);
+  background-color: var(--purple);
+  padding-top: 1rem;
+}
+
+.page__section {
+  height: 100%;
+  margin: 1rem auto 8rem auto;
+  width: 100%;
+  padding: 0rem 2.5rem;
+}
+
+.page__section--100vh {
+  margin: auto;
+}
+
+.page__section--padding-bottom {
+  padding-bottom: 5rem;
+}
+
+.page--gradient {
+  background-color: none;
+  background-image: var(--gradient-purple-pink);
+}
+/* ===== Flex & grid ===== */
+
+.flex {
+  display: flex;
+}
+
+.flex--column {
+  flex-direction: column;
+}
+
+.grid {
+  display: grid;
+}
+
+.grid--center {
+  place-items: center;
+}
+
+.grid-row-1-span-3-columns {
+  grid-row: 1;
+  grid-column: span 3;
+}
+
+/* * https://www.scottohara.me/blog/2017/04/14/inclusively-hidden.html */
+.sr-only:not(:focus):not(:active) {
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}

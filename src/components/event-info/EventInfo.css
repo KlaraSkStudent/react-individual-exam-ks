@@ -1,0 +1,10 @@
+/* Event-info används för artistens namn på SingleEventPage. På orderPage läggs specifiern event-info--order-page på.  */
+.event-info {
+  margin-bottom: 1.5rem;
+}
+.event-info--order-page {
+  text-align: start;
+  margin-bottom: 0rem;
+  border-bottom: 1px solid var(--pink);
+  padding: 0.5rem;
+}
