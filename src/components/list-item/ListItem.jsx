@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import "./ListItem.css";
 
 function ListItem({ event }) {
-  // * Delar upp datumsträngen i bitar, tar bort mellanrum och sätter allt i versaler.
+  // * Delar upp datumsträngen i bitar, tar bort mellanrum och sätter innehållet till versaler.
   const divideDateString = (startvalue, stopvalue) => {
     return event.when.date.slice(startvalue, stopvalue).trim().toUpperCase();
   };

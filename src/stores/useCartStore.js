@@ -9,7 +9,7 @@ const useCartStore = create((set) => ({
   cart: [],
   count: 0,
 
-  // * Om eventet inte finns i cart läggs objektet till. Nyckelvärdena quantity, ItemPriceTotal, orderId och orderTimeStamp läggs till i objektet. För att hålla ordning på reserverade biljetter skapas en array bestående av tickets. Varje ticket får slumpad sektion, sittplats och uuid. När en andra biljett läggs till i varukorgen kollar vi efter sista indexets värde m.h.a. at(-1) och lägger på 1.
+  // * Om eventet inte finns i cart läggs objektet till. Nyckelvärdena quantity, ItemPriceTotal, orderId och orderTimeStamp läggs till i objektet. För att hålla ordning på reserverade biljetter skapas en array bestående av tickets. Varje ticket får slumpad sektion, sittplats och uuid. När en andra biljett läggs till i varukorgen kontrolleras sista indexets värde m.h.a. at(-1) och 1 adderas.
 
   increase: (item) => {
     set((state) => {
@@ -55,7 +55,7 @@ const useCartStore = create((set) => ({
     });
   },
 
-  // * Vid tryck på minusknappen minskar antalet varor i varukorgen och objektets quantity med 1. Totalpriset dras ned och biljetten som ligger längst bort i biljettarrayen (alltså senast tillagd) kapas bort.
+  // * Vid tryck på minusknappen minskas antalet varor i varukorgen och objektets quantity med 1. Totalpriset justeras ned och biljetten som ligger längst bort i biljettarrayen (alltså senast tillagd) kapas bort.
 
   decrease: (event) => {
     set((state) => {
@@ -79,7 +79,7 @@ const useCartStore = create((set) => ({
     });
   },
 
-  // * deleteItem används när användaren trycker på papperskorgen vid ett event på ordersidan. Då minskas först antalet varor i varukorgon med objektets quantity. Sedan tas alla förekomster av objektet bort från varukorgen.
+  // * deleteItem används när användaren trycker på papperskorgen vid ett event på ordersidan. Då minskas först antalet varor i varukorgen med objektets quantity. Sedan tas alla förekomster av objektet bort från varukorgen.
 
   deleteItem: (event) => {
     set((state) => {

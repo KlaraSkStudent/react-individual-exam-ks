@@ -24,7 +24,7 @@ function SingleEventsPage() {
     setActiveEvent(clickedEvent);
   }, [events]);
 
-  // * TicketCounter finns i två varianter. Propen isSingleEvent visar att användaren har klickat på ett event och ska visa sidan med ytterligare eventinfo. När isSingleEvent är true renderas totalpris högst upp i "griden". På ordersidan kommer komponenten EventInfo att renderas istället.
+  // * TicketCounter finns i två varianter. Propen isSingleEvent visar att användaren har klickat på ett event och ska visa sidan med ytterligare eventinfo. När isSingleEvent är true renderas totalpris högst upp i "rutnätet". På ordersidan kommer komponenten EventInfo att renderas istället.
   return (
     <>
       <Header title={"Event"} />

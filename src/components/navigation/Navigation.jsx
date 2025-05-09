@@ -22,12 +22,12 @@ function Navigation() {
     palette: { primary: { main: "#37aeab" }, secondary: { main: "#f56b9a" } },
   });
 
-  // * När användaren klickar i navbaren byts det aktiva menyelementet mha handleChange och setValue. Value styr vilket av menyalternativen som ska få markeras som aktivt.
+  // * När användaren klickar i navbaren byts det aktiva menyelementet mha handleChange och setValue. Value styr vilket av menyalternativen som markeras som aktivt.
   const handleChange = (newValue) => {
     setValue(newValue);
   };
 
-  // * useEffect används för att lyssna efter förändringar i url:en. Det gör att andra typer av navigering än i menyn fångas upp. T ex om användaren klickar på en "Till varukorgen"-knapp. Beroende på vilken url användaren hamnar på uppdateras value och rätt menyalternativ markeras som aktivt.
+  // * useEffect används för att lyssna efter förändringar i url:en. Det gör att andra typer av navigering än i menyn fångas upp, till exempel om användaren klickar på en "Till varukorgen"-knapp. Beroende på vilken url användaren hamnar på uppdateras value och rätt menyalternativ markeras som aktivt.
   const mapUrlToValue = (currentLocation) => {
     currentLocation === "/" && setValue(0);
     currentLocation === "/events" && setValue(1);
