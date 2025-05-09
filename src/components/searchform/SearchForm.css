@@ -18,9 +18,6 @@
   outline: none;
 }
 
-.form:focus {
-}
-
 .form__icon {
   margin: 0.5rem 0.75rem;
 }

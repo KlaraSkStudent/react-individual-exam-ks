@@ -1,5 +1,6 @@
 import styled from "styled-components";
 
+// * En "grundknapp" som alla knappar baseras på.
 export const StyledButton = styled.button`
   border: none;
   color: ${(props) => (props.$variant === "outline" ? "var(--turquoise)" : "var(--white)")};

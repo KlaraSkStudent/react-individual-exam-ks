@@ -15,7 +15,7 @@ function SearchForm({ events }) {
     setInputValue(e.target.value);
   };
 
-  // * Sökningen startar efter att användaren skrivit in en bokstav. Om det blir minst en träff visas listan, annars visas ett meddelande om 0 träffar. Både sökinmatning och namnen från events formateras om till gemener. På så vis spelar det ingen roll om användaren skriver "Klubb" eller "klubb", Klubb Untz hittas ändå.
+  // * Sökningen startar efter att användaren skrivit in en bokstav. Om det blir minst en träff visas listan, annars visas ett meddelandet "Inga träffar". Både sökinmatning och namnen från events formateras om till gemener. På så vis spelar det ingen roll om användaren skriver "Klubb" eller "klubb", Klubb Untz hittas ändå.
 
   useEffect(() => {
     const results = events.filter((obj) => inputValue.length >= 1 && obj.name.toLowerCase().includes(inputValue.toLowerCase()));
@@ -48,7 +48,7 @@ function SearchForm({ events }) {
       </label>
       <input className="form__input" id="searchinput" type="text" name="searchinput" onChange={handleSearchInput} value={inputValue} />
 
-      <AnimatePresence initial={false}>
+      <AnimatePresence>
         {isVisible && (
           <motion.ul
             initial={{ opacity: 0, scale: 0 }}

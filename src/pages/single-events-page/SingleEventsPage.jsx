@@ -6,7 +6,7 @@ import EventInfo from "../../components/event-info/EventInfo";
 import TicketCounter from "../../components/ticket-counter/TicketCounter";
 import { TurquoiseButton } from "../../components-styled/buttons/Button.styles";
 import { useNavigate } from "react-router-dom";
-import "./SingleEventsPage.css";
+
 import ErrorMsg from "../../components/error-msg/ErrorMsg";
 import { Skeleton, Stack } from "@mui/material";
 

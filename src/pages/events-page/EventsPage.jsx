@@ -4,7 +4,6 @@ import Header from "../../components/header/Header";
 import { useNavigate } from "react-router-dom";
 import SearchForm from "../../components/searchform/SearchForm";
 import { TurquoiseButton } from "../../components-styled/buttons/Button.styles";
-import "./EventsPage.css";
 import { Skeleton, Stack } from "@mui/material";
 import ErrorMsg from "../../components/error-msg/ErrorMsg";
 

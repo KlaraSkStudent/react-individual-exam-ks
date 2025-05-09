@@ -22,8 +22,8 @@ function Navigation() {
     palette: { primary: { main: "#37aeab" }, secondary: { main: "#f56b9a" } },
   });
 
-  // * När användaren klickar i navbaren byts det aktiva menyelementet mha handleChange och setValue. Value styr vilket av menyalternativen som ska få markeras som aktivt..
-  const handleChange = (event, newValue) => {
+  // * När användaren klickar i navbaren byts det aktiva menyelementet mha handleChange och setValue. Value styr vilket av menyalternativen som ska få markeras som aktivt.
+  const handleChange = (newValue) => {
     setValue(newValue);
   };
 
@@ -45,7 +45,7 @@ function Navigation() {
         <BottomNavigation
           showLabels
           value={value}
-          // & och klassnamn som hittas via inspektorn i webbläsaren: väljer ut css-klassen och kör över standardstylingen
+          // & + klassnamn som hittas via inspektorn i webbläsaren: väljer ut css-klassen och kör över standardstylingen
           sx={{
             "& .css-1kcvi62-MuiBottomNavigationAction-label": { fontFamily: "Fira Sans", fontWeight: 500 },
           }}
