@@ -40,7 +40,7 @@ När användaren växlar url markeras det kopplade menyvalet med den sekundära 
 
 Inuti menyn används även en annan MUI-komponent, kallad Badge. Den används för att visa antal produkter i varukorgen samt för att visa att det finns köpta biljetter. En Badge döljs automatiskt när dess värde är noll, vilket gör den passande för aviseringar. Den placeras ihop med dess barn, i det här fallet varukorgen och biljettikonen. Innehållet styrs av badgeContent.
 
-MUI kan även användas för grundläggande funktioner, som till exempel att importera ikoner från Googles bibliotek. När MUI redan var installerat i och med navigationen var det smidigt att fortsätta använda för att lägga till ikoner. Som till exempel förstoringsglaset i sökrutan eller papperskorgen i TicketsCounter.
+MUI kan även användas för grundläggande funktioner, som till exempel att importera ikoner från Googles bibliotek. När MUI redan var installerat i och med navigationen var det smidigt att fortsätta använda för att lägga till ikoner. Som till exempel förstoringsglaset i sökrutan, papperskorgen i TicketsCounter, eller scrollknappen på TicketsPage. Medveten om att scrollknappen ligger och bråkar utanför layouten om man tittar i "helskärmsläge", men den håller sig i alla fall innanför ramarna mellan 375-500px.
 
 Komponenten Skeleton används på EventsPage och SingleEventsPage. Det är en placeholderkomponent som signalerar till användaren att innehållet laddas. För att kunna testa hur den fungerar har jag lagt in en timer i hooken useFetch. Jag lät timern ligga kvar för visa hur den fungerar. Om appen skulle använts "på riktigt" hade jag tagit bort timern.
 
