@@ -1,5 +1,11 @@
 import { motion } from "motion/react";
 import "./HomePage.css";
+import imgCross from "../../assets/cross.svg";
+import imgWave from "../../assets/wave.svg";
+import imgTriangle from "../../assets/triangle.svg";
+import imgCircle from "../../assets/circle.svg";
+import imgDot from "../../assets/dot.svg";
+import imgLogo from "../../assets/where-its-at-logo.svg";
 
 function HomePage() {
   return (
@@ -12,7 +18,7 @@ function HomePage() {
             initial={{ opacity: 0, scale: 0 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ ease: "easeInOut", duration: 2, repeat: Infinity, delay: 1 }}
-            src="./src/assets/cross.svg"
+            src={imgCross}
             alt=""
           />
           <motion.img
@@ -20,7 +26,7 @@ function HomePage() {
             initial={{ opacity: 0, scale: 0 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ ease: "easeInOut", duration: 4, repeat: Infinity }}
-            src="./src/assets/cross.svg"
+            src={imgCross}
             alt=""
           />
           <motion.img
@@ -28,7 +34,7 @@ function HomePage() {
             initial={{ opacity: 0, scale: 0 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ ease: "easeInOut", duration: 2, repeat: Infinity }}
-            src="./src/assets/wave.svg"
+            src={imgWave}
             alt=""
           />
           <motion.img
@@ -36,7 +42,7 @@ function HomePage() {
             initial={{ opacity: 0, scale: 0 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ ease: "easeInOut", duration: 2, repeat: Infinity, delay: 0 }}
-            src="./src/assets/triangle.svg"
+            src={imgTriangle}
             alt=""
           />
 
@@ -45,7 +51,7 @@ function HomePage() {
             initial={{ opacity: 0, scale: 0 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ ease: "easeInOut", duration: 2, repeat: Infinity, delay: 0.5 }}
-            src="./src/assets/circle.svg"
+            src={imgCircle}
             alt=""
           />
 
@@ -54,7 +60,7 @@ function HomePage() {
             initial={{ opacity: 0, scale: 0 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ ease: "easeInOut", duration: 2, repeat: Infinity, delay: 4 }}
-            src="./src/assets/dot.svg"
+            src={imgDot}
             alt=""
           />
           <motion.img
@@ -62,7 +68,7 @@ function HomePage() {
             initial={{ opacity: 0, scale: 0 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ ease: "easeInOut", duration: 2, repeat: Infinity, delay: 5 }}
-            src="./src/assets/dot.svg"
+            src={imgDot}
             alt=""
           />
           <motion.img
@@ -70,11 +76,11 @@ function HomePage() {
             initial={{ opacity: 0, scale: 0 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ ease: "easeInOut", duration: 2, repeat: Infinity }}
-            src="./src/assets/cross.svg"
+            src={imgCross}
             alt=""
           />
 
-          <img src="./src/assets/where-its-at-logo.svg" alt="Where Is's at" />
+          <img src={imgLogo} alt="Where Is's at" />
         </div>
       </section>
     </>
